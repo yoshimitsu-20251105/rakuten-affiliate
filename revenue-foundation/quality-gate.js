@@ -101,7 +101,8 @@ function inspectHtml(html, target) {
       return url && affiliates.some((link) => link.url?.href === url.href);
     }).map(([, , label]) => plain(label)).filter(text);
   const content = plain(body);
-  const main = body.match(/<(?:main|article)\b[^>]*>([\s\S]*?)<\/(?:main|article)\s*>/i)?.[1] ?? body;
+  const main = body.match(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/i)?.[1] ??
+    body.match(/<article\b[^>]*>([\s\S]*?)<\/article\s*>/i)?.[1] ?? body;
   const sentences = body.replace(/<\/?(?:p|div|main|section|article|li|h[1-6]|br|footer)\b[^>]*>/gi, "\n")
     .split(/[。！？!?\n]+/u).map(plain).filter(text);
   return {
