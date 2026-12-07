@@ -3,6 +3,7 @@ import { SITE_URL } from "../lib/site-config.js";
 const ITEM_HOST = "item.rakuten.co.jp";
 const AFFILIATE_HOST = "hb.afl.rakuten.co.jp";
 const CHECK_AT = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?$/;
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const jpDate = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "long" });
 const jpDateTime = new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "long", timeStyle: "short", hourCycle: "h23" });
 const jpy = new Intl.NumberFormat("ja-JP");
@@ -21,7 +22,7 @@ function url(value) {
   return parsed;
 }
 
-function time(value) {
+function reviewDate(value) {
   if (typeof value !== "string" || !CHECK_AT.test(value)) throw new Error("INVALID_REVIEW_DATE");
   const date = new Date(value);
   const originalDay = value.slice(0, 10);
@@ -29,14 +30,58 @@ function time(value) {
   if (!Number.isFinite(+date) || !Number.isFinite(+utcDay) || utcDay.toISOString().slice(0, 10) !== originalDay) {
     throw new Error("INVALID_REVIEW_DATE");
   }
-  const label = value.length === 10 ? `${jpDate.format(date)}（時刻未記録）` : `${jpDateTime.format(date)} JST`;
+  return date;
+}
+
+function time(value) {
+  const date = reviewDate(value);
+  const label = DATE_ONLY.test(value) ? `${jpDate.format(date)}（時刻未記録）` : `${jpDateTime.format(date)} JST`;
   return `<time datetime="${esc(value)}">${label}</time>`;
 }
 
 function money(value) {
   if (value == null) return "未確認";
-  if (!Number.isSafeInteger(value) || value < 0) throw new Error("INVALID_REVIEW_PRICE");
-  return `${jpy.format(value)}円`;
+  if (!Number.isSafeInteger(value.yen) || value.yen < 0) throw new Error("INVALID_REVIEW_PRICE");
+  if (value.tax !== "INCLUDED" && value.tax !== "EXCLUDED") throw new Error("REVIEW_TAX_BASIS_REQUIRED");
+  return `${value.tax === "INCLUDED" ? "税込" : "税抜"}${jpy.format(value.yen)}円`;
+}
+
+function offerTerms(offer) {
+  const charges = [offer.itemPrice, offer.shipping, offer.surcharge];
+  const [price, shipping, surcharge] = charges.map(money);
+  const origin = offer.origin ?? "LISTING";
+  if (origin !== "LISTING" && origin !== "CHECKOUT") throw new Error("INVALID_REVIEW_OFFER_ORIGIN");
+  if ((offer.shipping != null || offer.surcharge != null || offer.surchargeTerms != null ||
+      offer.delivery != null) && !offer.region) throw new Error("DELIVERY_REGION_REQUIRED");
+  if (offer.surcharge != null && !offer.surchargeTerms) throw new Error("SURCHARGE_TERMS_REQUIRED");
+  if (offer.quantity != null && (!Number.isSafeInteger(offer.quantity) || offer.quantity < 1)) {
+    throw new Error("INVALID_REVIEW_QUANTITY");
+  }
+  if (offer.arrivalDate != null && (typeof offer.arrivalDate !== "string" || !DATE_ONLY.test(offer.arrivalDate))) {
+    throw new Error("INVALID_REVIEW_ARRIVAL_DATE");
+  }
+  const region = offer.region ? text(offer.region, 65) : "購入画面で確認";
+  const arrival = offer.arrivalDate != null ? jpDate.format(reviewDate(offer.arrivalDate)) : "購入画面で確認";
+  const quantity = offer.quantity != null ? `${jpy.format(offer.quantity)}点` : "購入画面で確認";
+  const stock = { IN_STOCK: "在庫ありの表示", SOLD_OUT: "在庫なしの表示", UNKNOWN: "未確認" }[offer.stock ?? "UNKNOWN"];
+  if (typeof stock !== "string") throw new Error("INVALID_REVIEW_STOCK");
+  if ((charges.some((charge) => charge != null) || offer.surchargeTerms != null || offer.delivery != null ||
+      stock !== "未確認") && !offer.checkedAt) throw new Error("OFFER_OBSERVED_DATE_REQUIRED");
+  if (origin === "CHECKOUT" && (!offer.region || !offer.arrivalDate || !offer.quantity ||
+      !offer.checkedAt || DATE_ONLY.test(offer.checkedAt))) throw new Error("CHECKOUT_SCOPE_REQUIRED");
+  const checkoutTotal = money(offer.checkoutTotal);
+  const completeTotal = origin === "CHECKOUT" && offer.checkoutTotal?.tax === "INCLUDED" &&
+    charges.every((charge) => charge?.tax === "INCLUDED");
+  if (completeTotal && charges.reduce((sum, charge) => sum + charge.yen, 0) !== offer.checkoutTotal.yen) {
+    throw new Error("CHECKOUT_TOTAL_MISMATCH");
+  }
+  return {
+    price, shipping, surcharge, region, arrival, quantity, stock,
+    total: completeTotal ? checkoutTotal : "未確定（購入画面で確認）",
+    surchargeTerms: offer.surchargeTerms == null ? "" : text(offer.surchargeTerms, 220),
+    delivery: offer.delivery == null ? "未確認。購入画面で確認" : text(offer.delivery, 175),
+    observation: offer.checkedAt ? `${origin === "CHECKOUT" ? "購入画面" : "店舗表示"}の確認 ${time(offer.checkedAt)}` : "",
+  };
 }
 
 function itemPath(item) {
@@ -60,28 +105,22 @@ function offerCard(offer) {
     }
     purchase = affiliate;
   }
-  const price = money(offer.priceYen);
-  const shipping = money(offer.shippingYen);
-  const total = offer.priceYen == null || offer.shippingYen == null ? "未確認" : money(offer.priceYen + offer.shippingYen);
-  if ((offer.shippingYen != null || offer.delivery != null) && !offer.region) throw new Error("DELIVERY_REGION_REQUIRED");
-  const region = offer.region ? text(offer.region, 65) : "配送先で確認";
-  const stock = { IN_STOCK: "在庫ありの表示", SOLD_OUT: "在庫なしの表示", UNKNOWN: "未確認" }[offer.stock ?? "UNKNOWN"];
-  if (typeof stock !== "string") throw new Error("INVALID_REVIEW_STOCK");
-  if ((offer.priceYen != null || offer.shippingYen != null || offer.delivery != null ||
-      stock !== "未確認") && !offer.checkedAt) throw new Error("OFFER_OBSERVED_DATE_REQUIRED");
-  const delivery = offer.delivery == null ? "未確認。注文画面で確認" : text(offer.delivery, 135);
+  const terms = offerTerms(offer);
   const purchaseLink = offer.stock === "SOLD_OUT" ? "" : `
     <a class="purchase" href="${esc(purchase.href)}" target="_blank" rel="${purchase === listing ? "" : "sponsored "}noopener noreferrer">楽天市場で在庫・納期を確認</a>`;
   return `<article class="offer">
     <h3>${text(offer.shop, 85)}</h3>
     <dl>
-      <div><dt>商品価格</dt><dd>${price}</dd></div>
-      <div><dt>送料</dt><dd>${shipping}</dd></div>
-      <div><dt>送料込み</dt><dd><strong>${total}</strong></dd></div>
-      <div><dt>配送先</dt><dd>${region}</dd></div>
-      <div><dt>在庫</dt><dd>${stock}</dd></div>
-      <div><dt>納期・条件</dt><dd>${delivery}</dd></div>
-    </dl>${offer.checkedAt ? `<p class="stamp">店舗表示の確認 ${time(offer.checkedAt)}</p>` : ""}${purchaseLink}
+      <div><dt>商品価格</dt><dd>${terms.price}</dd></div>
+      <div><dt>通常送料</dt><dd>${terms.shipping}</dd></div>
+      <div><dt>追加料金</dt><dd>${terms.surcharge}${terms.surchargeTerms ? `<p>${terms.surchargeTerms}</p>` : ""}</dd></div>
+      <div><dt>支払総額</dt><dd><strong>${terms.total}</strong></dd></div>
+      <div><dt>配送先</dt><dd>${terms.region}</dd></div>
+      <div><dt>着日</dt><dd>${terms.arrival}</dd></div>
+      <div><dt>数量</dt><dd>${terms.quantity}</dd></div>
+      <div><dt>在庫</dt><dd>${terms.stock}</dd></div>
+      <div><dt>納期・条件</dt><dd>${terms.delivery}</dd></div>
+    </dl>${terms.observation ? `<p class="stamp">${terms.observation}</p>` : ""}${purchaseLink}
   </article>`;
 }
 
@@ -97,7 +136,12 @@ function media(product) {
   return `<figure><img src="${esc(url(src).href)}" alt="${text(alt, 150)}" width="${width}" height="${height}" decoding="async" referrerpolicy="no-referrer"><figcaption>${proof}</figcaption></figure>`;
 }
 
-/** Render a single-product review draft. The caller supplies verified evidence and media permissions. */
+/**
+ * Render a single-product review draft. Charge amounts are subtotals for the displayed quantity.
+ * CHECKOUT means the caller observed the subtotals and checkoutTotal for the same delivery area,
+ * arrival date and quantity at checkedAt. An unknown charge is omitted; an observed zero is explicit.
+ * The caller supplies evidence and media permissions.
+ */
 export function renderProductReviewHtml(product) {
   const { title, name, summary, highlights, fit, offers, comparisons = [], notes = [], officialVideo, sources, related, checkedAt } = product;
   if (!Array.isArray(highlights) || highlights.length < 1 || highlights.length > 3 ||
@@ -162,7 +206,7 @@ ${list(highlights, 140)}
 <section aria-labelledby="offer-title">
   <h2 id="offer-title">価格・送料・配送</h2>
   ${cta}
-  <p class="stamp">注文画面で配送先を設定し、在庫、指定できる着日、送料・追加料金を含む支払総額を確認してください。</p>
+  <p class="stamp">注文画面で配送先・数量を設定し、在庫、指定できる着日、送料・追加料金を含む支払総額を確認してください。</p>
 </section>
 ${comparisons.length ? `<section><h2>比較</h2>${list(comparisons, 200)}</section>` : ""}
 ${notes.length ? `<section><h2>購入前の注意</h2>${list(notes, 200)}</section>` : ""}
