@@ -98,7 +98,8 @@ test("the real template's comparison after a nested offer card can supply verifi
   const withComparison = { ...brief, editorial: { ...brief.editorial, comparisons: [quote] } };
   const first = run({ brief: withComparison });
   assert.equal(first.report.quality.score, 15);
-  assert.ok(first.candidate.indexOf("</article>") < first.candidate.indexOf(quote));
+  assert.match(first.candidate, /<section class="offer">/);
+  assert.ok(first.candidate.indexOf('id="offer-title"') < first.candidate.indexOf(quote));
   const trustedRegister = {
     ...register(first.report.quality.targetHash),
     observations: [],

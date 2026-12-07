@@ -9,6 +9,7 @@ const REVIEW_BANNER = '<p class="draft">公開前レビュー用</p>';
 const ARTICLE = /^(?:articles|guides)\/[a-zA-Z0-9_-]+\.html$/;
 const RAKUTEN_CODE = /^[a-zA-Z0-9_-]+:[a-zA-Z0-9_.-]+$/;
 const SOON = /(?:今だけ|本日限り|本日まで|期間限定|早割|クーポン)(?:の|で|価格|適用|が|を|中|終了|実施|\s|[!！])/u;
+const OFFER_CARD = /<article class="offer">([\s\S]*?)<\/article>/;
 
 function articlePath(target) {
   const path = typeof target === "string" && target.startsWith(`${SITE_URL}/`) ? target.slice(SITE_URL.length + 1) : "";
@@ -28,6 +29,14 @@ function publicationArtifact(reviewHtml, targetUrl) {
     throw new Error("UNEXPECTED_PRODUCT_TEMPLATE");
   }
   return reviewHtml.replace(REVIEW_META, `<link rel="canonical" href="${targetUrl}">`).replace(REVIEW_BANNER, "");
+}
+
+function renderSingleProduct(editorial, offer) {
+  const rendered = renderProductReviewHtml({ ...editorial, offers: [offer] });
+  if (!OFFER_CARD.test(rendered)) throw new Error("UNEXPECTED_PRODUCT_TEMPLATE");
+  // The offer is a section of this article. Keep one article boundary so the
+  // existing Quality Gate reads the actual comparison below the offer card.
+  return rendered.replace(OFFER_CARD, '<section class="offer">$1</section>');
 }
 
 function buyerCopy({ title, name, summary, highlights, fit, comparisons, notes, image, sources, related, officialVideo }) {
@@ -65,8 +74,8 @@ export function prepareProductReview({ brief, asOf, siteFiles, collection, trust
   const price = resolveProductReviewPrice({ asOf, manual: brief.price, collection, itemCode, merchantUrl });
   const unchangedOffer = { shop, itemUrl: merchantUrl, quantity: brief.quantity, affiliateUrl };
   const previewOffer = { ...unchangedOffer, itemPrice: price.itemPrice, checkedAt: price.observedAt };
-  const preview = renderProductReviewHtml({ ...editorial, offers: [previewOffer] });
-  const candidate = publicationArtifact(renderProductReviewHtml({ ...editorial, offers: [unchangedOffer] }), targetUrl);
+  const preview = renderSingleProduct(editorial, previewOffer);
+  const candidate = publicationArtifact(renderSingleProduct(editorial, unchangedOffer), targetUrl);
   const { quality, evidenceStatus } = evaluateProductReview({ html: candidate, targetUrl, itemCode, asOf }, { trustedRegister });
   const seo = checkProductPublication({ html: candidate, targetUrl, merchantUrl, siteFiles });
   const blockers = [
