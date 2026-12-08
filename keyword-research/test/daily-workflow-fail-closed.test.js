@@ -2,7 +2,7 @@ import { APPROVED_PUBLISHING_STORE_SHA256, approvedReports, approvedTests, asser
 import { POLICY as publishingPolicy } from "../../publishing-safety/model.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdtemp, writeFile, symlink, rm } from "node:fs/promises";
+import { readFile, lstat, mkdtemp, writeFile, symlink, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -131,8 +131,17 @@ test("Baseline assets retain their Git blobs outside the approved audit, report 
     assert.equal(sha256(verifyBytes), "9604ed24ba6e2efd857c4476f3b94d60d9dfcc4d5ff559d77e83264fd9082b5c", verifyPath);
     extraWorkflows.push(verifyPath);
   }
+  const diagnosticSitemaps = {
+    "docs/sitemap-diagnostic.xml": "b59ea20b2f063bf4ea1c50efe8e06568d1348a74cce315bba7f9e8a04c9c415a",
+    "docs/sitemap-diagnostic.txt": "f9caf0025d57efaade342cf95fd712c32103ebc738f10b7283dec86fadec0246",
+  };
+  for (const [path, expected] of Object.entries(diagnosticSitemaps)) {
+    const file = join(repo, path);
+    assert((await lstat(file)).isFile(), path);
+    assert.equal(sha256(await readFile(file)), expected, path);
+  }
   for (const prefix of ["docs/", ".github/"]) {
-    const extras = prefix === ".github/" ? extraWorkflows : [];
+    const extras = prefix === ".github/" ? extraWorkflows : Object.keys(diagnosticSitemaps);
     assert.deepEqual(currentPaths.filter(p => p.startsWith(prefix)).sort(), [...baselinePaths.filter(p => p.startsWith(prefix)), ...extras].sort());
   }
   assert.equal(baselinePaths.filter(p => p.startsWith("docs/articles/") && p.endsWith(".html")).length, 408);
