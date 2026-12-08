@@ -18,7 +18,9 @@
 | 完全一致 | 435 URL間では主要本文ハッシュ重複0。入口の末尾スラッシュと `index.html` は同一本文で両方200、canonicalは `index.html`。スラッシュなしは301 |
 | robots | ホストルート `/robots.txt` は404。プロジェクト配下の `/rakuten-affiliate/robots.txt` は200でAllowとSitemapを含むが、ホストの標準robots URLはルート。404自体はGoogleのrobots拒否を示さない |
 | サイトマップ | 本体、既存の最小XML、診断XML、診断TXTは直接200。XMLは application/xml、TXTは text/plain。本体435件・重複0件 |
-| モバイル静的HTML | viewport 435/435。画像、外部スクリプト、実機の通信・描画は別の検証対象 |
+| モバイル静的HTML | viewport 435/435。ローカルHTTP、Chromium幅390 CSS px、外部通信とJS停止、CSS読み込み完了後で本文描画435/435。既存3ページはルートのスクロール幅が390 pxを超過。重点10件とホームのレビューコピーは11/11本文描画、超過0件 |
+
+幅超過は都城市の商品記事 `f452025-miyakonojo_10000189.html` で481 px、グレインフリー犬フードで393 px、シニア猫フードで441 px。全件で本文は表示された。CSS検証は静的配信の再現で、外部画像の実読み込みや実機、Googleのレンダリングは未確認。
 
 再現用 `python seo-audit/crawl.py --output /path/outside-repository/audit.json`。Googleによる取得かどうかはURL検査、クロール統計、または利用可能な場合はGooglebotの正引き・逆引きや公表IP範囲を照合したアクセスログで判断する。試験ではSearch Consoleの報告や配信元ログを代用しない。
 
@@ -33,9 +35,9 @@
 | 類似コンテンツ・購入判断情報の不足が登録選択に影響 | 完全重複なし。408商品記事の主要本文は353〜884文字、中央値626文字（空白区切り）。掲載日や価格の鮮度、共通文、商品説明への依存を個別確認すべき | 未発見とクロール済み未登録を分離し、同カテゴリ・同ページ型の対照と比較。Google選択canonicalと改善後の状態を照合 |
 | ホームURL別名またはカテゴリ重複が信号を分散 | ホーム2URLは同一本文。ペットフード総合と国産・無添加犬フードのリンク先商品集合はJaccard 0.70 | URL検査の2種類のcanonicalを比較。カテゴリの選択canonicalと検索クエリも確認。シニア猫実験のリンク元には触れない |
 
-現行環境にGSC用トークン・CloudのGCP接続は設定されていなかった。既存のWIF検証は `master` 固定で、シニア猫の計測に限定される。認証を変更せず既存クライアントを再利用する読み取り専用の `seo-audit/inspect.mjs` を追加。既存の認可済み実行環境で、有効な `webmasters.readonly` トークンが環境に渡されている場合の実行例は `EXPERIMENT_GOOGLE_LIVE=true node seo-audit/inspect.mjs --live /private/path/inspection.ndjson 435`。出力先は新規の非公開ファイル。デフォルト20件はホーム、過去の比較群、商品記事からの系統抽出。435件指定時は全件。401、403、429で停止し、欠損を未登録に換算しない。URL検査APIはGoogleが保持する情報を取得する。
+現行環境にGSC用トークン・CloudのGCP接続は設定されていなかった。既存のWIF検証は `master` 固定で、シニア猫の計測に限定される。認証を変更せず既存クライアントを再利用する読み取り専用の `seo-audit/inspect.mjs` を追加。既存の認可済み実行環境で、有効な `webmasters.readonly` トークンが環境に渡されている場合の実行例は `EXPERIMENT_GOOGLE_LIVE=true node seo-audit/inspect.mjs --live /private/path/inspection.ndjson 435`。出力先は新規の非公開ファイル。先頭行にSitemaps APIの読み取り結果（取得日・エラー・件数等）、続く行にURLごとのURL検査を記録する。デフォルト20件はホーム、過去の比較群、商品記事からの系統抽出。435件指定時は全件。401、403、429で停止し、欠損を未登録に換算しない。URL検査APIはGoogleが保持する情報を取得する。
 
-**管理画面でまとめて確認する項目**。対象URLプレフィックスの「手動による対策」「セキュリティの問題」の状態、「設定 → クロールの統計情報」のホスト状態・総リクエスト数・応答別内訳、および「ページのインデックス登録」の理由別件数と「サイトマップ」の3ファイル（本体・診断XML・診断TXT）を同日取得する。可能ならエクスポート、無理なら日付の入った画面キャプチャで足りる。現在の既存計測は継続。
+**管理画面でまとめて確認する項目**。対象URLプレフィックスの「手動による対策」「セキュリティの問題」の状態、「設定 → クロールの統計情報」のホスト状態・総リクエスト数・応答別内訳、および「ページのインデックス登録」の理由別件数を同日取得する。サイトマップの本体・診断XML・診断TXTの画面は、APIで結果が取れない場合に補完する。可能ならエクスポート、無理なら日付の入った画面キャプチャで足りる。現在の既存計測は継続。
 
 参照 [PR #66](https://github.com/yoshimitsu-20251105/rakuten-affiliate/pull/66) · [Google robots仕様](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt) · [URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect)
 

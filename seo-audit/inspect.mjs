@@ -17,8 +17,10 @@ function classify(row) {
   if (/duplicate|alternate page/.test(coverage) || canonicalDiffers) {
     return "DUPLICATE_OR_ALTERNATE";
   }
-  if (/noindex/.test(coverage)) return "NOINDEX";
-  if (/blocked|forbidden|not found|server error|redirect error|soft 404/.test(coverage)) return "ACCESS_OR_FETCH";
+  if (/noindex/.test(coverage) || ["BLOCKED_BY_META_TAG", "BLOCKED_BY_HTTP_HEADER"].includes(row.indexingState)) return "NOINDEX";
+  if (/blocked|forbidden|not found|server error|redirect error|soft 404/.test(coverage) ||
+    ["SOFT_404", "NOT_FOUND", "ACCESS_DENIED", "SERVER_ERROR", "REDIRECT_ERROR", "ACCESS_FORBIDDEN",
+      "BLOCKED_ROBOTS_TXT", "BLOCKED_4XX"].includes(row.pageFetchState)) return "ACCESS_OR_FETCH";
   return "OTHER_OR_UNKNOWN";
 }
 
@@ -28,6 +30,19 @@ async function inventory() {
   return entries.filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
     .map((entry) => resolve(entry.parentPath, entry.name).slice(docs.length + 1)
       .split(sep).map(encodeURIComponent).join("/")).sort();
+}
+
+async function sitemapSnapshot(client, siteUrl) {
+  try {
+    const { data } = await client.sitemaps.list({ siteUrl }, { retry: false, timeout: 15000 });
+    return {
+      sitemaps: (data?.sitemap ?? []).map(({ path, lastSubmitted, lastDownloaded, isPending, errors, warnings, contents }) => ({
+        path, lastSubmitted, lastDownloaded, isPending, errors, warnings, contents,
+      })),
+    };
+  } catch (error) {
+    return { apiStatus: error.response?.status ?? "REQUEST_FAILED" };
+  }
 }
 
 async function main() {
@@ -53,6 +68,9 @@ async function main() {
   const siteUrl = SITE_URL + "/";
   const file = await open(output, "wx", 0o600);
   try {
+    const snapshot = await sitemapSnapshot(searchconsole, siteUrl);
+    await file.write(JSON.stringify({ type: "sitemaps", siteUrl, observedAt: new Date().toISOString(), ...snapshot }) + "\n");
+    if ([401, 403, 429].includes(snapshot.apiStatus)) throw new Error("API_ACCESS_OR_QUOTA");
     for (const path of selected) {
       const inspectionUrl = siteUrl + path;
       let data;
