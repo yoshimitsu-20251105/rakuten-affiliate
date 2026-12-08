@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import { SITE_URL } from "../../lib/site-config.js";
 import { prepareProductReview } from "../../revenue-foundation/product-review.js";
@@ -125,6 +125,17 @@ test("mismatched catalog data and legacy mobile links cannot pass preflight", ()
   assert.throws(() => run({ brief: { ...brief, itemCode: "other:one" } }), /PRODUCT_SHOP_MISMATCH/);
 });
 
+test("an unavailable catalog item remains on hold even if review evidence previously met every gate", () => {
+  const withLink = { ...brief, affiliateUrl };
+  const first = run({ brief: withLink });
+  const trustedRegister = register(first.report.quality.targetHash);
+  const collection = { status: "CONFIRMED", itemCode, itemUrl: merchantUrl, availability: "UNAVAILABLE" };
+  const result = run({ brief: withLink, trustedRegister, collection });
+  assert.equal(result.report.quality.status, "PASS");
+  assert.equal(result.report.status, "HOLD");
+  assert.deepEqual(result.report.blockers, ["CATALOG_UNAVAILABLE"]);
+});
+
 const entry = fileURLToPath(new URL("../../revenue-foundation/product-review-cli.js", import.meta.url));
 
 test("CLI produces private, non-overwritable artifacts and reports missing live authorization without a token log", async (t) => {
@@ -141,6 +152,59 @@ test("CLI produces private, non-overwritable artifacts and reports missing live 
   assert.equal(data.catalogReason, "AUTH_MISSING");
   assert.match(await readFile(join(home, "fixture", "review.html"), "utf8"), /noindex,nofollow/);
   assert.equal(spawnSync(process.execPath, [entry, input, home, "fixture"], { encoding: "utf8" }).status, 1);
+});
+
+test("CLI redacts authenticated transport errors, reflected values, and credential-bearing input before saving", async (t) => {
+  const home = await mkdtemp(join(tmpdir(), "product-review-redaction-"));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const input = join(home, "input.json");
+  await writeFile(input, JSON.stringify(brief));
+  const mock = join(home, "mock.mjs");
+  await writeFile(mock, `
+globalThis.fetch = async (url, options) => {
+  const key = process.env.RAKUTEN_SECRET;
+  if (url.searchParams.has("accessKey") || new Headers(options.headers).has("Authorization") ||
+      options.headers.accessKey !== key || options.redirect !== "error") {
+    throw new Error("credential in transport: " + url + key);
+  }
+  if (url.searchParams.has("affiliateId")) {
+    return Response.json({errors: {errorMessage: key + process.env.RAKUTEN_AFFILIATE_ID}});
+  }
+  const item = {
+    itemCode: url.searchParams.get("itemCode"), itemUrl: ${JSON.stringify(merchantUrl)},
+    itemName: process.env.RAKUTEN_APP_ID, availability: 1,
+    mediumImageUrls: [{imageUrl: "https://image.rakuten.co.jp/?echo=" + encodeURIComponent(encodeURIComponent(key))}],
+  };
+  return Response.json({Items: [{Item:item}]});
+};
+`);
+  const keys = { RAKUTEN_APP_ID: "test-app-private-value", RAKUTEN_SECRET: "test-access+/private",
+    RAKUTEN_AFFILIATE_ID: "test-affiliate-private-value" };
+  const env = { ...process.env, ...keys };
+  const args = ["--import", pathToFileURL(mock).href, entry, input, home];
+  const call = spawnSync(process.execPath, [...args, "safe-live", "--live"], { env, encoding: "utf8" });
+  assert.equal(call.status, 0, call.stderr);
+  assert.equal(call.stdout.trim(), "HOLD");
+  const runPath = join(home, "safe-live");
+  const json = JSON.parse(await readFile(join(runPath, "review.json"), "utf8"));
+  assert.equal(json.catalogStatus, "OBSERVED");
+  assert.equal(json.catalog.affiliateReasonCode, "API_ERROR");
+  assert.equal(json.catalog.itemName, null);
+  assert.deepEqual(json.catalog.images, []);
+  const files = ["review.html", "approval-candidate.txt", "review.json", "sns-review.txt"];
+  const output = [call.stdout, call.stderr, ...await Promise.all(files.map((name) => readFile(join(runPath, name), "utf8")))].join("\n");
+  for (const key of Object.values(keys)) {
+    assert.ok(!output.includes(key));
+    assert.ok(!output.includes(encodeURIComponent(key)));
+    assert.ok(!output.includes(encodeURIComponent(encodeURIComponent(key))));
+  }
+
+  await writeFile(input, JSON.stringify({ ...brief, editorial: { ...brief.editorial, summary: keys.RAKUTEN_SECRET } }));
+  const refused = spawnSync(process.execPath, [...args, "unsafe-input"], { env, encoding: "utf8" });
+  assert.equal(refused.status, 1);
+  assert.equal(refused.stdout, "");
+  assert.equal(refused.stderr.trim(), "PRODUCT_REVIEW_FAILED");
+  await assert.rejects(readFile(join(home, "unsafe-input", "review.json")), { code: "ENOENT" });
 });
 
 test("CLI output in a different Git worktree is also refused", async (t) => {

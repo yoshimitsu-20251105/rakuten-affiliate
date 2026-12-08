@@ -65,7 +65,7 @@ export function prepareProductReview({ brief, asOf, siteFiles, collection, trust
   if ([shop, ...buyerCopy(editorial)].some((copy) => hasFixedPriceClaim(copy) || SOON.test(copy))) {
     throw new Error("STATIC_PRICE_OR_PROMO_CLAIM");
   }
-  const matchingApi = collection?.status === "CONFIRMED" && collection.itemCode === itemCode &&
+  const matchingApi = collection?.status === "CONFIRMED" && collection.isSynthetic !== true && collection.itemCode === itemCode &&
     typeof collection.itemUrl === "string" && collection.itemUrl.replace(/\/$/, "") === merchant;
   const apiAffiliate = matchingApi ? collection.affiliateUrl : null;
   const proposedAffiliate = brief.affiliateUrl ?? apiAffiliate;
@@ -80,6 +80,7 @@ export function prepareProductReview({ brief, asOf, siteFiles, collection, trust
   const seo = checkProductPublication({ html: candidate, targetUrl, merchantUrl, siteFiles });
   const blockers = [
     !affiliateUrl && "OFFICIAL_LINK_UNVERIFIED",
+    matchingApi && collection.availability === "UNAVAILABLE" && "CATALOG_UNAVAILABLE",
     quality.dimensions.ctaFit.points !== 5 && "AFFILIATE_DESTINATION_EVIDENCE_MISSING",
     quality.status !== "PASS" && "QUALITY_GATE_INCOMPLETE",
     seo.status !== "PASS" && "PUBLICATION_SEO_INCOMPLETE",

@@ -10,6 +10,7 @@ const observedAt = "2026-12-07T18:35:00+09:00";
 const manual = { itemPrice, observedAt, validUntil: "2026-12-10T00:00:00+09:00", itemCode, merchantUrl };
 const collection = {
   status: "CONFIRMED", itemCode, itemUrl: merchantUrl.slice(0, -1), itemPrice, observedAt: "2026-12-07T10:34:58.291Z",
+  availability: "AVAILABLE", saleWindow: { status: "NOT_SPECIFIED", startsAt: null, endsAt: null },
 };
 const unknown = { itemPrice: null, observedAt: null, status: "UNKNOWN" };
 const resolve = (changes = {}) => resolveProductReviewPrice({ asOf, itemCode, merchantUrl, manual, ...changes });
@@ -59,6 +60,15 @@ test("API snapshots must not be future dated or 24 hours old, including fraction
   assert.equal(resolve({ asOf: "2026-12-07T10:34:58.291Z", collection }).status, "API");
   assert.equal(resolve({ asOf: "2026-12-08T10:34:58.290Z", collection }).status, "API");
   assert.deepEqual(resolve({ asOf: "2026-12-08T10:34:58.291Z", collection }), unknown);
+});
+
+test("live preview stops displaying the price when sales close before the observation expires", () => {
+  const saleWindow = { status: "OBSERVED", startsAt: null, endsAt: "2026-12-07T11:30:00Z" };
+  const current = { ...collection, saleWindow };
+  assert.equal(resolve({ asOf: "2026-12-07T11:29:59Z", collection: current }).status, "API");
+  assert.deepEqual(resolve({ asOf: saleWindow.endsAt, collection: current }), unknown);
+  assert.deepEqual(resolve({ collection: { ...collection, availability: "UNAVAILABLE" } }), unknown);
+  assert.deepEqual(resolve({ collection: { ...collection, saleWindow: { status: "TIMEZONE_UNKNOWN" } } }), unknown);
 });
 
 test("release copy detects currency and sales claims while retaining model and year identifiers", () => {

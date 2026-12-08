@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { assertReportRoot, writeAtomicReport } from "../lib/atomic-report.js";
-import { collectRakutenProduct } from "./rakuten-product-provider.js";
+import { collectRakutenProduct, containsConfiguredRakutenCredential } from "./rakuten-product-provider.js";
 import { prepareProductReview } from "./product-review.js";
 
 const docs = fileURLToPath(new URL("../docs/", import.meta.url));
@@ -47,15 +47,20 @@ async function main() {
   const [brief, root, files, register] = await Promise.all([
     json(input), reportRoot(output), siteFiles(docs), values["verified-register"] ? json(values["verified-register"]) : null,
   ]);
-  const collection = values.live ? await collectRakutenProduct({ itemCode: brief.itemCode, rankingGenreId: brief.rankingGenreId }) : undefined;
+  const collection = values.live ? await collectRakutenProduct({
+    itemCode: brief.itemCode, merchantUrl: brief.merchantUrl, rankingGenreId: brief.rankingGenreId,
+  }) : undefined;
   const result = prepareProductReview({ brief, siteFiles: files, collection, trustedRegister: register,
     asOf: values["as-of"] ?? new Date().toISOString() });
-  await writeAtomicReport(root, runId, {
+  const filesToWrite = {
     "review.html": result.preview,
     "approval-candidate.txt": result.candidate,
     "review.json": result.report,
     "sns-review.txt": result.social,
-  });
+  };
+  if (Object.values(filesToWrite).some((value) => containsConfiguredRakutenCredential(
+    typeof value === "string" ? value : JSON.stringify(value)))) throw new Error("RAKUTEN_CREDENTIAL_IN_OUTPUT");
+  await writeAtomicReport(root, runId, filesToWrite);
   process.stdout.write(`${result.report.status}\n`);
 }
 

@@ -42,7 +42,13 @@ export function resolveProductReviewPrice({ asOf, manual = null, collection, ite
   const validUntil = api ? observed + MAX_API_PRICE_AGE : parsedTimestamp(observation.validUntil);
   if (!(observed <= now && now < validUntil)) return UNKNOWN_PRICE;
   if (api && (observation.status !== "CONFIRMED" || observation.itemCode !== itemCode ||
-      merchantKey(observation.itemUrl) !== expectedMerchant)) return UNKNOWN_PRICE;
+      observation.availability !== "AVAILABLE" || merchantKey(observation.itemUrl) !== expectedMerchant)) return UNKNOWN_PRICE;
+  if (api) {
+    const { status, startsAt, endsAt } = observation.saleWindow ?? {};
+    if (!["OBSERVED", "NOT_SPECIFIED"].includes(status) ||
+        (startsAt !== null && !(parsedTimestamp(startsAt) <= now)) ||
+        (endsAt !== null && !(now < parsedTimestamp(endsAt)))) return UNKNOWN_PRICE;
+  }
   if (!api && ((observation.itemCode != null && observation.itemCode !== itemCode) ||
       (observation.merchantUrl != null && merchantKey(observation.merchantUrl) !== expectedMerchant))) return UNKNOWN_PRICE;
 
