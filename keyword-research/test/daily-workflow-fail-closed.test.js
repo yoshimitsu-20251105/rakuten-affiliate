@@ -131,20 +131,34 @@ test("Baseline assets retain their Git blobs outside the approved audit, report 
     assert.equal(sha256(verifyBytes), "9604ed24ba6e2efd857c4476f3b94d60d9dfcc4d5ff559d77e83264fd9082b5c", verifyPath);
     extraWorkflows.push(verifyPath);
   }
-  const diagnosticSitemaps = {
+  const reviewSitemaps = {
     "docs/sitemap-diagnostic.xml": "b59ea20b2f063bf4ea1c50efe8e06568d1348a74cce315bba7f9e8a04c9c415a",
     "docs/sitemap-diagnostic.txt": "f9caf0025d57efaade342cf95fd712c32103ebc738f10b7283dec86fadec0246",
+    "docs/sitemap-discovery.xml": "c4811ef98c8700347ffd1c7669f3d07dfba427562d5ff2351ce02059bb16938c",
   };
-  for (const [path, expected] of Object.entries(diagnosticSitemaps)) {
+  for (const [path, expected] of Object.entries(reviewSitemaps)) {
     const file = join(repo, path);
     assert((await lstat(file)).isFile(), path);
     assert.equal(sha256(await readFile(file)), expected, path);
   }
   for (const prefix of ["docs/", ".github/"]) {
-    const extras = prefix === ".github/" ? extraWorkflows : Object.keys(diagnosticSitemaps);
+    const extras = prefix === ".github/" ? extraWorkflows : Object.keys(reviewSitemaps);
     assert.deepEqual(currentPaths.filter(p => p.startsWith(prefix)).sort(), [...baselinePaths.filter(p => p.startsWith(prefix)), ...extras].sort());
   }
   assert.equal(baselinePaths.filter(p => p.startsWith("docs/articles/") && p.endsWith(".html")).length, 408);
+});
+
+test("The discovery sitemap keeps the URLs, order and dates while serializing paths as absolute URIs", async () => {
+  const original = await readFile(join(repo, "docs/sitemap.xml"), "utf8");
+  const discovery = await readFile(join(repo, "docs/sitemap-discovery.xml"), "utf8");
+  assert.match(discovery, /^[\x00-\x7f]+$/);
+  assert.equal(discovery, original.replace(/<loc>([^<]+)<\/loc>/g, (_, location) => {
+    const address = new URL(location);
+    const base = "https://yoshimitsu-20251105.github.io/rakuten-affiliate/";
+    assert(address.href.startsWith(base) && !address.search && !address.hash, location);
+    assert.equal(decodeURI(address.href), location);
+    return "<loc>" + address.href + "</loc>";
+  }));
 });
 
 test("Pet food link authorization rejects extra edits and any other HTML target", async () => {
