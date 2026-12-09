@@ -1,0 +1,416 @@
+{
+  "product": {
+    "itemCode": "kouragumi:10000367",
+    "merchantUrl": "https://item.rakuten.co.jp/kouragumi/100005/",
+    "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/kouragumi_10000367.html",
+    "retailer": "越前かに職人甲羅組 楽天市場店",
+    "merchantItemNumber": "100005",
+    "affiliateCatalogId": "10000367",
+    "variant": "銀箱1箱",
+    "contentGrams": 600,
+    "grossGrams": 800
+  },
+  "asOf": "2026-12-09T11:25:48.542Z",
+  "status": "HOLD",
+  "approvedForPublication": false,
+  "priorQualityScore": 75,
+  "artifacts": {
+    "previewSha256": "a066b0536c1a4569935edc159ae9aee8a2d8d28f7a383337c71cd1a1d8241a00",
+    "releaseCandidateSha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+  },
+  "link": {
+    "declaredPcDestination": "https://item.rakuten.co.jp/kouragumi/100005/",
+    "explicitMobileDestination": null,
+    "htmlHrefMatchesIssuedLink": true,
+    "issuedLinkSha256": "7a9d9a53e6206fc717e71776f03aa1e6d8d907b24ba252e20b01b1a7f3b0e0fd",
+    "networkObservation": {
+      "transport": "PROXY_CONNECT_403",
+      "originHttp": null,
+      "sameProductPcLanding": "UNKNOWN",
+      "sameProductMobileLanding": "UNKNOWN"
+    }
+  },
+  "media": {
+    "officialPicttextImageReceived": true,
+    "imageUrlSha256": "3a86f11e5e4e6f60b8a1f24bf7843e6ac49fa08513c61cd5476d7548d1a06ed8",
+    "affiliateCatalogId": "10000367",
+    "advertisedDimensions": [
+      240,
+      240
+    ],
+    "currentSourceResponse": "UNREACHED_CONNECT_403",
+    "currentImageContents": "UNKNOWN",
+    "standalonePicttextImagePermission": "UNKNOWN",
+    "renderedImage": false,
+    "officialDefrostGuide": "https://kouragumi.com/c/all_item/kani/100005",
+    "officialDefrostVideo": "https://www.youtube.com/watch?v=ci7mDvufU40",
+    "videoUsage": "LINK_ONLY"
+  },
+  "offers": {
+    "displayedConsumerFixedPrice": false,
+    "historicalCreative": {
+      "observedOnJst": "2026-12-09",
+      "source": "ユーザー提供の楽天アフィリエイト公式管理画面の広告素材",
+      "historicalLabel": "税込の素材記載例。送料、地域別追加料金、ポイント、現在のクーポン・価格・適用可否を含まない。",
+      "unitPriceJpy": 5400,
+      "example": {
+        "boxes": 3,
+        "regularPriceJpy": 16200,
+        "conditionalCouponJpy": 5400,
+        "afterCouponJpy": 10800,
+        "contentsGrams": 1800,
+        "grossGrams": 2400,
+        "afterCouponPerBoxJpy": 3600,
+        "percentDiscountOneDecimal": 33.3,
+        "regularPerContentKgJpy": 9000,
+        "couponPerContentKgJpy": 6000
+      }
+    },
+    "currentPrice": {
+      "status": "UNKNOWN",
+      "yen": null,
+      "validUntil": null
+    },
+    "coupon": {
+      "status": "UNKNOWN",
+      "startsAt": null,
+      "endsAt": null,
+      "verifiedEligibility": null
+    },
+    "points": {
+      "status": "UNKNOWN",
+      "startsAt": null,
+      "endsAt": null,
+      "verifiedEligibility": null
+    },
+    "stock": "UNKNOWN",
+    "shipmentDateForDestination": "UNKNOWN",
+    "usualDeliveryChargeForDestination": "UNKNOWN",
+    "checkoutTotalJpy": "UNKNOWN",
+    "commissionRate": "UNKNOWN",
+    "holidaySurcharge": {
+      "status": "HISTORICAL_SHOP_NOTICE",
+      "observedOnJst": "2026-12-08",
+      "appliesToArrivalDateFrom": "2026-12-27",
+      "appliesToArrivalDateThroughInclusive": "2027-01-03",
+      "yenIncludingTaxPerDeliveryDestination": 300,
+      "individualTotal": "UNKNOWN",
+      "sourceRef": "https://www.rakuten.ne.jp/gold/kouragumi/announcements/add-shipping/",
+      "regionalTermsRef": "https://www.rakuten.co.jp/kouragumi/info2.html"
+    }
+  },
+  "mobileLab": {
+    "sha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "target": "releaseCandidate",
+    "device": "MOBILE_EMULATION",
+    "browser": "Chromium",
+    "cpuMultiplier": 4,
+    "network": {
+      "latencyMs": 80,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 95000
+    },
+    "observedInteractions": "Native delivery terms disclosure toggle. Only Event Timing samples at or above 16 ms.",
+    "externalNavigation": "BLOCKED_BY_TEST",
+    "productionFieldMetrics": "UNKNOWN",
+    "rows": [
+      {
+        "width": 320,
+        "height": 640,
+        "lcpMs": 492,
+        "cls": 0,
+        "inpMs": 56,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 788,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 360,
+        "height": 780,
+        "lcpMs": 516,
+        "cls": 0,
+        "inpMs": 64,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 736,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "lcpMs": 408,
+        "cls": 0,
+        "inpMs": 72,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 710,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "lcpMs": 516,
+        "cls": 0,
+        "inpMs": 48,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 556,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      }
+    ]
+  },
+  "duplicateScreen": {
+    "sourceRevision": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "candidateSha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "comparedPages": 435,
+    "sameSkuPage": "articles/kouragumi_10000367.html",
+    "sameSkuOtherPages": 0,
+    "sameUrlCurrentArticleSimilarity": {
+      "bodySimilarity": 0.055396370582617004,
+      "editorialSimilarity": 0.0078125
+    },
+    "alternatePathCount": 434,
+    "maxOtherBodySimilarity": 0.058646616541353384,
+    "maxOtherEditorialSimilarity": 0.049217002237136466,
+    "nearestOtherPages": [
+      {
+        "path": "rankings/domestic-additive-free-dog-treats.html",
+        "title": "国産・無添加の犬用おやつを比較|選び方と楽天で買える商品",
+        "bodySimilarity": 0.058646616541353384,
+        "editorialSimilarity": 0.049217002237136466,
+        "merchantLink": false
+      },
+      {
+        "path": "rankings/senior-dog-pork.html",
+        "title": "シニア犬も食べられる豚肉ドッグフードおすすめ比較",
+        "bodySimilarity": 0.054838709677419356,
+        "editorialSimilarity": 0.04645760743321719,
+        "merchantLink": false
+      },
+      {
+        "path": "rankings/grain-free-cat-food.html",
+        "title": "猫用グレインフリーキャットフードおすすめランキング比較",
+        "bodySimilarity": 0.05441055234954658,
+        "editorialSimilarity": 0.04645760743321719,
+        "merchantLink": false
+      }
+    ],
+    "method": "Character trigram Jaccard, visible main and editorial text. The article being replaced is excluded from alternate URL similarity.",
+    "qualitativeDoorwayAndThinReview": "PENDING"
+  },
+  "quality": {
+    "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "score": 85,
+    "threshold": 80,
+    "status": "UNKNOWN",
+    "hardGates": {
+      "affiliateCompliance": "PASS",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "UNKNOWN",
+      "requiredEvidence": "PASS"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-public-search-intent-kouragumi"
+        ]
+      },
+      "originalAnalysis": {
+        "points": 20,
+        "maxPoints": 20,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-supported-kouragumi-originalAnalysis"
+        ]
+      },
+      "comparisonSpecificity": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-primary-spec-comparison-kouragumi"
+        ]
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": 10,
+        "maxPoints": 10,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-supported-kouragumi-evidence"
+        ]
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec09-kouragumi-chromium-touch-lab"
+        ]
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "scaledContentRisk: UNKNOWN"
+    ],
+    "warnings": [
+      "freshness: UNKNOWN",
+      "ctaFit: UNKNOWN"
+    ],
+    "evidence": [
+      {
+        "id": "dec08-primary-spec-comparison-kouragumi",
+        "sourceRef": "2026-12-08の比較。甲羅組とYAMATOの規格で本文の内容量・総重量の差と、比較可能な条件を照合 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/",
+        "observedAt": "2026-12-07T14:55:24+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "comparisonSpecificity",
+        "observation": {
+          "pageQuote": "甲羅組はカット生ずわい蟹の銀箱1箱・内容量600g。YAMATOにはボイルタラバ蟹の1kg規格があります。鍋で用意する場合は生とボイルで調理手順が異なります。",
+          "comparedProducts": 2,
+          "comparisonCriteria": 2
+        },
+        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+      },
+      {
+        "id": "dec08-public-search-intent-kouragumi",
+        "sourceRef": "2026-12-08 19:34 JSTの日本・日本語公開検索。「甲羅組 カット生ずわい蟹 600g」上位5件 | https://store.shopping.yahoo.co.jp/kouragumi/100241.html | https://www.qoo10.jp/gmkt.inc/Goods/Goods.aspx?goodscode=1091184105 | https://store.shopping.yahoo.co.jp/kouragumi/100005.html | https://anamall.ana.co.jp/shop/g/g0287-100005a/ | https://wester-mall.westjr.co.jp/gourmet/seafood-processed-seafood/seafood/crab/537febb7-3c49-4a29-a502-cd98efde4623.html",
+        "observedAt": "2026-12-08T19:34:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "searchIntentFit",
+        "observation": {
+          "query": "甲羅組 カット生ずわい蟹 600g",
+          "reviewedResults": 5,
+          "intent": "TRANSACTIONAL",
+          "pageQuote": "甲羅組カット生ずわい蟹の内容量とボイルタラバ蟹との違いを比較し、配送先で確認したい条件をまとめました。"
+        },
+        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+      },
+      {
+        "id": "dec08-supported-kouragumi-evidence",
+        "sourceRef": "2026-12-08照合。甲羅組・YAMATOの規格、重量比較、追加料金、注文条件、解凍を確認 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/ | https://www.rakuten.ne.jp/gold/kouragumi/announcements/add-shipping/ | https://www.rakuten.co.jp/kouragumi/info2.html | https://www.youtube.com/watch?v=ci7mDvufU40",
+        "observedAt": "2026-12-08T10:40:35+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "evidence",
+        "observation": {
+          "pageQuote": "銀箱は総重量800gから内容量600gを引くと200g差で、総重量の25％です。これは表示上の差です。YAMATOの1kg規格と可食量を比べるには、両商品の重量の定義を揃える必要があります。定義が揃わない場合は可食量の大小を判断せず、生・ボイルの別と用途で選びます。",
+          "checkedClaims": 6,
+          "supportedClaims": 6,
+          "supportedClaimIds": [
+            "crab-spec",
+            "crab-alternative",
+            "crab-weight-method",
+            "crab-shipping",
+            "crab-cancel",
+            "crab-thaw"
+          ]
+        },
+        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+      },
+      {
+        "id": "dec08-supported-kouragumi-originalAnalysis",
+        "sourceRef": "2026-12-08の比較。甲羅組とYAMATOの規格で本文の内容量・総重量の差と、比較可能な条件を照合 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/",
+        "observedAt": "2026-12-08T10:40:35+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "originalAnalysis",
+        "observation": {
+          "pageQuote": "銀箱は総重量800gから内容量600gを引くと200g差で、総重量の25％です。これは表示上の差です。YAMATOの1kg規格と可食量を比べるには、両商品の重量の定義を揃える必要があります。定義が揃わない場合は可食量の大小を判断せず、生・ボイルの別と用途で選びます。",
+          "method": "COMPARATIVE_ANALYSIS",
+          "independentInputs": 2,
+          "reproducible": true,
+          "methodInputs": [
+            "https://kouragumi.com/c/all_item/kani/100005",
+            "https://item.rakuten.co.jp/sfd-ymt/869808/"
+          ],
+          "calculation": {
+            "labelledGrossGrams": 800,
+            "labelledContentGrams": 600,
+            "differenceGrams": 200,
+            "grossDifferencePercent": 25
+          }
+        },
+        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+      },
+      {
+        "id": "dec09-kouragumi-chromium-touch-lab",
+        "sourceRef": "同一候補HTMLをChromiumのモバイルタッチ環境で計測。外部通信は遮断。review.json mobileLab",
+        "observedAt": "2026-12-09T11:25:48.542Z",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "performance",
+        "observation": {
+          "device": "MOBILE",
+          "lcpMs": 516,
+          "inpMs": 72,
+          "cls": 0
+        },
+        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+      }
+    ]
+  },
+  "seo": {
+    "status": "PASS",
+    "checks": {
+      "scope": true,
+      "indexAllowed": true,
+      "selfCanonical": true,
+      "sitemapUnique": true,
+      "existingPage": true,
+      "inboundLink": true,
+      "internalLinks": true,
+      "sponsoredLinks": true,
+      "adDisclosure": true
+    },
+    "scope": "Release candidate against public source snapshot. No direct deployed-page verification."
+  },
+  "blockingReasons": [
+    "PC_AND_MOBILE_LANDING_UNCONFIRMED",
+    "INDEPENDENT_SCALED_CONTENT_REVIEW_REQUIRED",
+    "UNVERIFIED_IMAGE_RIGHTS_AND_CURRENT_CONTENT"
+  ]
+}
