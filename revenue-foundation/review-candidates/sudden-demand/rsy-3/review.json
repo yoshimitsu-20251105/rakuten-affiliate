@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "priority": 1,
+  "status": "HOLD",
+  "approvedForPublication": false,
+  "model": "RSY-3",
+  "comparisonModel": "RSY-2",
+  "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/guides/recolte-rsy-3.html",
+  "sources": [
+    {
+      "purpose": "RSY-3 manufacturer specifications and manual",
+      "origin": "USER_REFERENCE",
+      "url": "https://recolte-jp.com/products/rsy-3/",
+      "status": "PROXY_CONNECT_403_PRE_ORIGIN"
+    },
+    {
+      "purpose": "RSY-2 tentative manufacturer route",
+      "origin": "DERIVED_ROUTE_NOT_DISPLAYED",
+      "url": "https://recolte-jp.com/products/rsy-2/",
+      "status": "PROXY_CONNECT_403_PRE_ORIGIN"
+    },
+    {
+      "purpose": "Award title, product and award date",
+      "origin": "USER_REFERENCE",
+      "url": "https://dime.jp/genre/2179219/",
+      "status": "PROXY_CONNECT_403_PRE_ORIGIN"
+    },
+    {
+      "purpose": "Ordinary listing, shipping and availability",
+      "origin": "USER_REFERENCE",
+      "url": "https://item.rakuten.co.jp/importshopaqua/100001541/",
+      "status": "PROXY_CONNECT_403_PRE_ORIGIN"
+    }
+  ],
+  "observedDateJst": "2026-12-09",
+  "capacityAndCleaning": {
+    "RSY-3": {
+      "bowlNominalMl": "UNKNOWN",
+      "minCookingMl": "UNKNOWN",
+      "maxCookingMl": "UNKNOWN",
+      "washableParts": "UNKNOWN",
+      "washMode": "UNKNOWN",
+      "dishwasher": "UNKNOWN"
+    },
+    "RSY-2": {
+      "bowlNominalMl": "UNKNOWN",
+      "minCookingMl": "UNKNOWN",
+      "maxCookingMl": "UNKNOWN",
+      "washableParts": "UNKNOWN",
+      "washMode": "UNKNOWN",
+      "dishwasher": "UNKNOWN"
+    },
+    "illustrativePortionCalculationMl": {
+      "mlPerBowl": 180,
+      "twoBowls": 360,
+      "threeBowls": 540,
+      "isProductSpecification": false
+    }
+  },
+  "award": {
+    "title": "UNKNOWN",
+    "awardedSku": "UNKNOWN",
+    "date": "UNKNOWN",
+    "displayedInPreview": false
+  },
+  "shipping": {
+    "stock": "UNKNOWN",
+    "actualSellerDisplay": "UNKNOWN",
+    "destinationFees": "UNKNOWN",
+    "dispatchDate": "UNKNOWN",
+    "arrivalDate": "UNKNOWN",
+    "deliveryDateSelection": "UNKNOWN"
+  },
+  "affiliate": {
+    "officialLink": "UNKNOWN",
+    "itemSpecificCommission": "UNKNOWN",
+    "itemApiCode": "UNKNOWN",
+    "feeTerms": "UNKNOWN",
+    "ctaInPreview": false
+  },
+  "duplicateScreen": {
+    "head": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "htmlFiles": 435,
+    "catalogChecked": true,
+    "modelHits": [],
+    "directIntentTextHits": [],
+    "listingHits": [],
+    "brandArticles": [
+      "docs/articles/hotch-potch_10017223.html",
+      "docs/articles/hotch-potch_10017854.html",
+      "docs/articles/roomy_10016698.html"
+    ],
+    "method": "NFKC exact model, retailer path/listing, named product-type and brand checks against all tracked HTML plus catalog; unrelated brand-only article matches retained",
+    "qualityGateScaledContentRisk": "UNKNOWN"
+  },
+  "safeReviewChecks": {
+    "ga4OnPreview": "REJECTED_NO_INDEX",
+    "productionMeasurementConfiguredForCandidate": false,
+    "affiliateEventAvailableInCandidate": false,
+    "regeneration": "AWAITING_APPROVED_ARTICLE_HASH_AND_FORMAL_CTA; no production regeneration attempted"
+  },
+  "artifacts": {
+    "previewSha256": "10adaf285fbfb428ed4f157fe12a16a7764fb2745a463b5bb1981469c13cb7c5",
+    "conditionalSeoCheckOnlySha256": "ca4682f6010ccf3b5d62911454c9fbfab82793f551dac666c3bdaa6c9f2994d0"
+  },
+  "previewQuality": {
+    "targetHash": "10adaf285fbfb428ed4f157fe12a16a7764fb2745a463b5bb1981469c13cb7c5",
+    "score": 15,
+    "threshold": 80,
+    "status": "UNKNOWN",
+    "hardGates": {
+      "affiliateCompliance": "UNKNOWN",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "UNKNOWN",
+      "requiredEvidence": "UNKNOWN"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "originalAnalysis": {
+        "points": null,
+        "maxPoints": 20,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "comparisonSpecificity": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "affiliateCompliance: UNKNOWN",
+      "scaledContentRisk: UNKNOWN",
+      "requiredEvidence: UNKNOWN",
+      "Threshold not established"
+    ],
+    "warnings": [
+      "searchIntentFit: UNKNOWN",
+      "originalAnalysis: UNKNOWN",
+      "comparisonSpecificity: UNKNOWN",
+      "freshness: UNKNOWN",
+      "evidence: UNKNOWN",
+      "performance: UNKNOWN",
+      "ctaFit: UNKNOWN",
+      "affiliateCompliance: UNKNOWN"
+    ],
+    "evidence": []
+  },
+  "quality": {
+    "targetHash": "ca4682f6010ccf3b5d62911454c9fbfab82793f551dac666c3bdaa6c9f2994d0",
+    "score": 15,
+    "threshold": 80,
+    "status": "UNKNOWN",
+    "hardGates": {
+      "affiliateCompliance": "UNKNOWN",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "UNKNOWN",
+      "requiredEvidence": "UNKNOWN"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "originalAnalysis": {
+        "points": null,
+        "maxPoints": 20,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "comparisonSpecificity": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "affiliateCompliance: UNKNOWN",
+      "scaledContentRisk: UNKNOWN",
+      "requiredEvidence: UNKNOWN",
+      "Threshold not established"
+    ],
+    "warnings": [
+      "searchIntentFit: UNKNOWN",
+      "originalAnalysis: UNKNOWN",
+      "comparisonSpecificity: UNKNOWN",
+      "freshness: UNKNOWN",
+      "evidence: UNKNOWN",
+      "performance: UNKNOWN",
+      "ctaFit: UNKNOWN",
+      "affiliateCompliance: UNKNOWN"
+    ],
+    "evidence": []
+  },
+  "seo": {
+    "status": "HOLD",
+    "checks": {
+      "scope": true,
+      "indexAllowed": true,
+      "selfCanonical": true,
+      "sitemapUnique": false,
+      "existingPage": false,
+      "inboundLink": false,
+      "internalLinks": true,
+      "sponsoredLinks": false,
+      "adDisclosure": false
+    }
+  }
+}

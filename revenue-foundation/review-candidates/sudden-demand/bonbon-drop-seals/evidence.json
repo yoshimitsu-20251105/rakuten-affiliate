@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "status": "HOLD",
+  "reviewOnly": true,
+  "productTheme": "ボンボンドロップシール",
+  "retailerReference": {
+    "url": "https://item.rakuten.co.jp/motte-ecobag/buz784/",
+    "source": "2026年12月9日 JST 管理者提供の通常商品URL",
+    "storeSlug": "motte-ecobag",
+    "listingSlug": "buz784",
+    "listingContents": "UNKNOWN",
+    "originHttpStatus": null,
+    "transportDiagnostic": "PROXY_CONNECT_403"
+  },
+  "manufacturerReference": {
+    "checkedCandidateUrl": "https://www.qlia.com/",
+    "identityAndProductReference": "UNKNOWN",
+    "originHttpStatus": null,
+    "transportDiagnostic": "PROXY_CONNECT_403"
+  },
+  "localSnapshot": {
+    "baseCommit": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "screen": "公開ソース docs と articles-data.json で ボンボンドロップ と buz784 を照合",
+    "exactTextMatchCount": 0,
+    "scope": "候補の文字列の照合のみ。正式な検索意図・重複審査は未実施。"
+  },
+  "claims": {
+    "observed": [
+      "通常商品URLとURL内の店舗・商品識別文字列を管理者の提供情報に照合した。"
+    ],
+    "buyerDecisionMethods": [
+      {
+        "check": "正規品・柄・枚数",
+        "rule": "選択した柄についてメーカー情報・包装・品番またはJAN・枚数を照合する。"
+      },
+      {
+        "check": "在庫と予約",
+        "rule": "柄別の在庫・入荷予定・発送予定・郵便番号別のお届け予定を別々に確認する。"
+      },
+      {
+        "check": "配送",
+        "rule": "発送日を到着日とみなさず、同梱・別送・追跡・送料込み総額と希望着日で判断する。"
+      },
+      {
+        "check": "収納",
+        "rule": "台紙と立体部分の寸法をポケットの内寸・差し込み口に合わせ、既存バインダーはリング数と穴間隔も照合する。"
+      }
+    ],
+    "unknown": [
+      "商品の正規性と販売店の取扱条件",
+      "メーカー名・品番・JAN・柄・セット内訳",
+      "現行価格・在庫・予約状況・送料・配送方法",
+      "クリスマスまでを含む郵便番号別の到着可能日",
+      "台紙寸法・厚み・適合リフィル",
+      "検索需要と競合結果",
+      "正式広告リンク・PCとモバイルの到達先"
+    ]
+  },
+  "reviewGate": {
+    "qualityThreshold": 80,
+    "score": null,
+    "state": "NOT_RUN",
+    "reason": "商品同一性・最新の販売条件・独立した検索意図・公開先を確定していない。広告CTAも未発行。",
+    "originalAffiliateUrl": null,
+    "advertisingCtaRendered": false,
+    "trackingRendered": false,
+    "productionPage": null
+  },
+  "artifacts": {
+    "previewSha256": "645ad377767bb27e959b234d994156547b2b4df097f63be0d5b46a942d5a3287",
+    "noindex": true,
+    "nofollow": true
+  }
+}
