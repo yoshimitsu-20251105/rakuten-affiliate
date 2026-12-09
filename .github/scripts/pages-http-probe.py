@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import tempfile
+from functools import partial
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -33,6 +34,9 @@ EXPECTED = {
     "inspection_unknown": "7fe0c3bceca0c3a9c042056d810af9807ba72a140ef681812a83647d058e9f32",
 }
 USER_AGENT = "rakuten-affiliate-public-http-review/1.0"
+SIMULATED_GOOGLEBOT = ("Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) "
+                       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 "
+                       "(compatible; Googlebot/2.1; +http://www.google.com/bot.html)")
 EXPECTED_URLS = [BASE + PREFIX + "rankings/" + slug + ".html"
                  for slug in ("all", "senior-cat-food", "senior-dog-pork")]
 
@@ -57,7 +61,7 @@ def public_redirect(url):
         return {"format": "INVALID"}
 
 
-def fetch(url):
+def fetch(url, *, user_agent=USER_AGENT):
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "body"
         raw_headers = Path(work) / "headers"
@@ -65,7 +69,7 @@ def fetch(url):
         process = subprocess.run(
             ["curl", "--disable", "--silent", "--show-error", "--proto", "=https",
              "--connect-timeout", "8", "--max-time", "12", "--max-filesize", str(MAX_BODY),
-             "--user-agent", USER_AGENT, "--dump-header", str(raw_headers),
+             "--user-agent", user_agent, "--dump-header", str(raw_headers),
              "--output", str(path), "--write-out", writeout, "--url", url],
             capture_output=True, text=True, timeout=16, check=False,
         )
@@ -232,7 +236,16 @@ def probe(read=fetch):
     return rows
 
 
+def collect(read=fetch):
+    return {
+        "real_googlebot_observed": False,
+        "expected_source": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+        "measurements": {
+            mode: {"request_user_agent": agent, "observations": probe(partial(read, user_agent=agent))}
+            for mode, agent in (("runner", USER_AGENT), ("simulated_googlebot_ua", SIMULATED_GOOGLEBOT))
+        },
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps({"request_user_agent": USER_AGENT, "real_googlebot_observed": False,
-                      "expected_source": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
-                      "observations": probe()}, ensure_ascii=True, indent=2))
+    print(json.dumps(collect(), ensure_ascii=True, indent=2))

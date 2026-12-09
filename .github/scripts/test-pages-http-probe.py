@@ -95,6 +95,24 @@ class TestProbe(unittest.TestCase):
             if key != "host_robots":
                 self.assertEqual(got[key]["googlebot_rules_by_path"], {path: "DISALLOWED_BASIC_RULES"})
 
+    def test_user_agents_are_measured_separately(self):
+        calls = []
+
+        def reply(url, *, user_agent):
+            calls.append((url, user_agent))
+            status = 404 if user_agent == probe.USER_AGENT else 429
+            return record(url, status), b""
+
+        report = probe.collect(reply)
+        self.assertFalse(report["real_googlebot_observed"])
+        modes = report["measurements"]
+        self.assertEqual(len(calls), 2 * len(probe.TARGETS))
+        for mode, agent, result in (("runner", probe.USER_AGENT, "NO_RULES_FROM_HTTP_4XX"),
+                                    ("simulated_googlebot_ua", probe.SIMULATED_GOOGLEBOT,
+                                     "UNKNOWN_REQUIRES_FOLLOW_UP")):
+            self.assertEqual(modes[mode]["request_user_agent"], agent)
+            self.assertEqual(modes[mode]["observations"]["host_robots"]["result"], result)
+
     def test_origin_header_uses_only_final_http_block(self):
         raw = (b"HTTP/1.1 200 Connection established\r\nX-Robots-Tag: proxy\r\n\r\n"
                b"HTTP/2 200 OK\r\nX-Robots-Tag: googlebot: noindex\r\nx-robots-tag: nofollow\r\n\r\n")

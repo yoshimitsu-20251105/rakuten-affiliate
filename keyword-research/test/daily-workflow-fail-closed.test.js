@@ -133,8 +133,8 @@ test("Baseline assets retain their Git blobs outside the approved audit, report 
   }
   const publicHttpReview = {
     ".github/workflows/review-public-pages-http.yml": "fd1e8b1e5817063f6bc04d7f00e59cc6262f4f29dcb217c7434b3a6b978385b3",
-    ".github/scripts/pages-http-probe.py": "edc46b106a707c2ac1e42fb16a12d6eb344fe7a41de434446abfdf4b9c17e858",
-    ".github/scripts/test-pages-http-probe.py": "281c1dbf68ff2c43875e757560c36b8395b2c9a31c18023cc5f2645f95ea8c71",
+    ".github/scripts/pages-http-probe.py": "84fc55081f9dd910c0efde231757100f06d3553803649d6e04bd453e776cc66c",
+    ".github/scripts/test-pages-http-probe.py": "75fdf8b14bda6b177ac1583e5e7cd2a35686dcd3a0e35a80461e49a09d18d06e",
   };
   for (const [path, expected] of Object.entries(publicHttpReview)) {
     const file = join(repo, path);
