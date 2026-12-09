@@ -131,6 +131,17 @@ test("Baseline assets retain their Git blobs outside the approved audit, report 
     assert.equal(sha256(verifyBytes), "9604ed24ba6e2efd857c4476f3b94d60d9dfcc4d5ff559d77e83264fd9082b5c", verifyPath);
     extraWorkflows.push(verifyPath);
   }
+  const publicHttpReview = {
+    ".github/workflows/review-public-pages-http.yml": "fd1e8b1e5817063f6bc04d7f00e59cc6262f4f29dcb217c7434b3a6b978385b3",
+    ".github/scripts/pages-http-probe.py": "84fc55081f9dd910c0efde231757100f06d3553803649d6e04bd453e776cc66c",
+    ".github/scripts/test-pages-http-probe.py": "75fdf8b14bda6b177ac1583e5e7cd2a35686dcd3a0e35a80461e49a09d18d06e",
+  };
+  for (const [path, expected] of Object.entries(publicHttpReview)) {
+    const file = join(repo, path);
+    assert((await lstat(file)).isFile(), path);
+    assert.equal(sha256(await readFile(file)), expected, path);
+    extraWorkflows.push(path);
+  }
   const diagnosticSitemaps = {
     "docs/sitemap-diagnostic.xml": "b59ea20b2f063bf4ea1c50efe8e06568d1348a74cce315bba7f9e8a04c9c415a",
     "docs/sitemap-diagnostic.txt": "f9caf0025d57efaade342cf95fd712c32103ebc738f10b7283dec86fadec0246",
