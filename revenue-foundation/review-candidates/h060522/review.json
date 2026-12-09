@@ -9,8 +9,8 @@
     "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/guides/dainichi-h060522.html"
   },
   "artifacts": {
-    "previewSha256": "e10692f7b854506af051e2639643e86519dc85d88da46552707e33e999c42f52",
-    "releaseCandidateSha256": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86"
+    "previewSha256": "b546cb796e6cdfda81fbeb1f5d09e2de4e58c7f5a983a64f1e5240d8db05d930",
+    "releaseCandidateSha256": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2"
   },
   "link": {
     "provenance": "USER_OFFICIAL_AFFILIATE_DASHBOARD",
@@ -21,12 +21,18 @@
   },
   "sellerLive": {
     "price": "UNKNOWN",
+    "taxBasis": "UNKNOWN",
     "stock": "UNKNOWN",
-    "shipping": "UNKNOWN"
+    "shipping": "UNKNOWN",
+    "surcharge": "UNKNOWN",
+    "checkoutTotal": "UNKNOWN",
+    "deliveryDestination": "UNKNOWN",
+    "deliveryDate": "UNKNOWN",
+    "deliveryTerms": "UNKNOWN"
   },
   "quality": {
-    "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
-    "score": 65,
+    "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "score": 70,
     "threshold": 80,
     "status": "UNKNOWN",
     "hardGates": {
@@ -91,10 +97,12 @@
         "evidenceRefs": []
       },
       "performance": {
-        "points": null,
+        "points": 5,
         "maxPoints": 5,
-        "status": "UNKNOWN",
-        "evidenceRefs": []
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-chromium-mobile-lab"
+        ]
       },
       "ctaFit": {
         "points": null,
@@ -117,10 +125,24 @@
     "warnings": [
       "searchIntentFit: UNKNOWN",
       "freshness: UNKNOWN",
-      "performance: UNKNOWN",
       "ctaFit: UNKNOWN"
     ],
     "evidence": [
+      {
+        "id": "dainichi-chromium-mobile-lab",
+        "sourceRef": "Exact review HTML; local Chromium touch emulation and Event Timing, recorded in mobileLab",
+        "observedAt": "2026-12-09T11:14:10.845Z",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "performance",
+        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+        "observation": {
+          "device": "MOBILE",
+          "lcpMs": 596,
+          "inpMs": 40,
+          "cls": 0
+        }
+      },
       {
         "id": "dainichi-comparison",
         "appliesTo": "comparisonSpecificity",
@@ -128,7 +150,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
         "observation": {
           "pageQuote": "H060522は交換式の2個入りです。H060520はクエン酸洗浄・水洗いでお手入れする方式で、メーカー指定の使用・手入れ条件では最大5シーズンが目安です。",
           "comparedProducts": 2,
@@ -144,7 +166,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
         "observation": {
           "pageQuote": "ダイニチ純正の気化フィルター2個入りです。品番はH060522、JANは4951272019497です。",
           "checkedClaims": 6,
@@ -160,7 +182,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
         "observation": {
           "pageQuote": "同じ使用条件で交換目安の約3カ月を2個分使うと、1箱は約6カ月分です。4カ月の加湿期間なら1個の目安を超えるため、2個入りで1箱が目安になります。使用時間や水質で交換時期は変わります。",
           "method": "COMPARATIVE_ANALYSIS",
@@ -187,5 +209,86 @@
     }
   },
   "staticSeoScope": "CURRENT_SOURCE_TREE_PROPOSED_URL",
-  "approvedForPublication": false
+  "approvedForPublication": false,
+  "asOf": "2026-12-09T11:14:10.845Z",
+  "media": {
+    "authorizedProductImage": "UNKNOWN",
+    "renderedImage": false,
+    "manufacturerGuide": "LINK_ONLY"
+  },
+  "duplicateScreen": {
+    "comparedPages": 435,
+    "candidateHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "sameModel": 0,
+    "sameJan": 0,
+    "sameMerchantSku": 0,
+    "maxMainSimilarity": 0.04882017900732303,
+    "maxEditorialSimilarity": 0.032467532467532464
+  },
+  "mobileLab": {
+    "sha256": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "target": "releaseCandidate",
+    "device": "MOBILE_EMULATION",
+    "browser": "Chromium",
+    "cpuMultiplier": 4,
+    "network": {
+      "latencyMs": 80,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 95000
+    },
+    "observedInteractions": "Native compatibility disclosure toggle. Only Event Timing samples at or above 16 ms.",
+    "externalNavigation": "BLOCKED_BY_TEST",
+    "productionFieldMetrics": "UNKNOWN",
+    "rows": [
+      {
+        "width": 360,
+        "height": 780,
+        "lcpMs": 596,
+        "cls": 0,
+        "inpMs": 32,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 375,
+        "height": 667,
+        "lcpMs": 420,
+        "cls": 0,
+        "inpMs": 32,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "lcpMs": 540,
+        "cls": 0,
+        "inpMs": 40,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "lcpMs": 472,
+        "cls": 0,
+        "inpMs": 40,
+        "recordedInteractions": 3,
+        "initialCtaBottomCssPx": 670,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      }
+    ],
+    "measurementComplete": true
+  }
 }
