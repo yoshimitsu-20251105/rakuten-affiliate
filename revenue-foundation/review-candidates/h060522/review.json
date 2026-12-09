@@ -9,15 +9,16 @@
     "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/guides/dainichi-h060522.html"
   },
   "artifacts": {
-    "previewSha256": "b546cb796e6cdfda81fbeb1f5d09e2de4e58c7f5a983a64f1e5240d8db05d930",
-    "releaseCandidateSha256": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2"
+    "previewSha256": "8b67b4873fe35a2e6bde98a8fcab1ddf3cf995a170b910f469c38a89cbda5b59",
+    "releaseCandidateSha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f"
   },
   "link": {
     "provenance": "USER_OFFICIAL_AFFILIATE_DASHBOARD",
     "declaredPcDestination": "https://item.rakuten.co.jp/ksdenki/4951272019497/",
     "declaredMobileDestination": null,
-    "liveDesktop": "UNKNOWN",
-    "liveMobile": "UNKNOWN"
+    "liveDesktop": "PASS",
+    "liveMobile": "UNKNOWN",
+    "liveDesktopEvidence": "ADMIN_REPORT_OF_SCREENSHOT_REVIEW"
   },
   "sellerLive": {
     "price": "UNKNOWN",
@@ -31,7 +32,7 @@
     "deliveryTerms": "UNKNOWN"
   },
   "quality": {
-    "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
     "score": 70,
     "threshold": 80,
     "status": "UNKNOWN",
@@ -75,6 +76,7 @@
         "maxPoints": 10,
         "status": "ASSESSED",
         "evidenceRefs": [
+          "dainichi-admin-pc-delivery-notice-2026-12-09",
           "dainichi-on-page-claims"
         ]
       },
@@ -129,17 +131,32 @@
     ],
     "evidence": [
       {
+        "id": "dainichi-admin-pc-delivery-notice-2026-12-09",
+        "sourceRef": "review.json:adminDesktopObservation; 2026-12-09 JST administrator PC report of screenshot review",
+        "observedAt": "2026-12-09T00:00:00+09:00",
+        "observedAtPrecision": "DATE",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "evidence",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "pageQuote": "配送日時の指定とギフト対応はできません。複数の商品を同時に注文すると、すべて揃ってから発送されます。",
+          "checkedClaims": 3,
+          "supportedClaims": 3
+        }
+      },
+      {
         "id": "dainichi-chromium-mobile-lab",
         "sourceRef": "Exact review HTML; local Chromium touch emulation and Event Timing, recorded in mobileLab",
-        "observedAt": "2026-12-09T11:14:10.845Z",
+        "observedAt": "2026-12-09T11:54:27.896Z",
         "evidenceType": "FACT",
         "isSynthetic": false,
         "appliesTo": "performance",
-        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
         "observation": {
           "device": "MOBILE",
-          "lcpMs": 596,
-          "inpMs": 40,
+          "lcpMs": 568,
+          "inpMs": 104,
           "cls": 0
         }
       },
@@ -150,7 +167,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
         "observation": {
           "pageQuote": "H060522は交換式の2個入りです。H060520はクエン酸洗浄・水洗いでお手入れする方式で、メーカー指定の使用・手入れ条件では最大5シーズンが目安です。",
           "comparedProducts": 2,
@@ -166,7 +183,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
         "observation": {
           "pageQuote": "ダイニチ純正の気化フィルター2個入りです。品番はH060522、JANは4951272019497です。",
           "checkedClaims": 6,
@@ -182,7 +199,7 @@
         "observedAt": "2026-12-02T00:00:00+09:00",
         "evidenceType": "FACT",
         "isSynthetic": false,
-        "targetHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
         "observation": {
           "pageQuote": "同じ使用条件で交換目安の約3カ月を2個分使うと、1箱は約6カ月分です。4カ月の加湿期間なら1個の目安を超えるため、2個入りで1箱が目安になります。使用時間や水質で交換時期は変わります。",
           "method": "COMPARATIVE_ANALYSIS",
@@ -210,7 +227,7 @@
   },
   "staticSeoScope": "CURRENT_SOURCE_TREE_PROPOSED_URL",
   "approvedForPublication": false,
-  "asOf": "2026-12-09T11:14:10.845Z",
+  "asOf": "2026-12-09T11:54:27.896Z",
   "media": {
     "authorizedProductImage": "UNKNOWN",
     "renderedImage": false,
@@ -218,15 +235,15 @@
   },
   "duplicateScreen": {
     "comparedPages": 435,
-    "candidateHash": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "candidateHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
     "sameModel": 0,
     "sameJan": 0,
     "sameMerchantSku": 0,
-    "maxMainSimilarity": 0.04882017900732303,
-    "maxEditorialSimilarity": 0.032467532467532464
+    "maxMainSimilarity": 0.04893617021276596,
+    "maxEditorialSimilarity": 0.03406813627254509
   },
   "mobileLab": {
-    "sha256": "eb1573689df5c9c19f20ee6ebffd9b1c50c84121d6122dba2e6feb91692b63f2",
+    "sha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
     "target": "releaseCandidate",
     "device": "MOBILE_EMULATION",
     "browser": "Chromium",
@@ -243,9 +260,9 @@
       {
         "width": 360,
         "height": 780,
-        "lcpMs": 596,
+        "lcpMs": 568,
         "cls": 0,
-        "inpMs": 32,
+        "inpMs": 40,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 797,
         "touchAccordion": "PASS",
@@ -255,9 +272,9 @@
       {
         "width": 375,
         "height": 667,
-        "lcpMs": 420,
+        "lcpMs": 512,
         "cls": 0,
-        "inpMs": 32,
+        "inpMs": 56,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 797,
         "touchAccordion": "PASS",
@@ -267,9 +284,9 @@
       {
         "width": 390,
         "height": 844,
-        "lcpMs": 540,
+        "lcpMs": 444,
         "cls": 0,
-        "inpMs": 40,
+        "inpMs": 104,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 797,
         "touchAccordion": "PASS",
@@ -279,10 +296,10 @@
       {
         "width": 768,
         "height": 1024,
-        "lcpMs": 472,
+        "lcpMs": 496,
         "cls": 0,
         "inpMs": 40,
-        "recordedInteractions": 3,
+        "recordedInteractions": 4,
         "initialCtaBottomCssPx": 670,
         "touchAccordion": "PASS",
         "sponsoredTapDispatchedAndBlocked": "PASS",
@@ -290,5 +307,21 @@
       }
     ],
     "measurementComplete": true
+  },
+  "adminDesktopObservation": {
+    "observedOnJst": "2026-12-09",
+    "exactTime": "UNKNOWN",
+    "provenance": "Administrator opened the issued desktop advertisement. Screenshot confirmation is described in the user's report.",
+    "status": "PRODUCT_DETAIL_DISPLAYED",
+    "seller": "ケーズデンキ楽天市場店",
+    "matchingJan": "4951272019497",
+    "genuineReplacementFilterUnits": 2,
+    "displayedPriceJpy": 3477,
+    "displayedShipping": "送料無料",
+    "allowsDeliveryDateTimeSelection": false,
+    "allowsGiftService": false,
+    "combinedOrderDispatch": "発送は注文商品がすべて揃ってから",
+    "scope": "DATED_DESKTOP_SCREEN_OBSERVATION",
+    "releaseCandidateSha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f"
   }
 }
