@@ -1,0 +1,10 @@
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -747,5 +747,4 @@
+ <a class="card" href="articles/kouragumi_10000367.html">
+-  <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/kouragumi/cabinet/10531638/imgrc0127249456.jpg?_ex=300x300" alt="3箱で1箱タダ★5,970円OFFクーポンで総重量2.4kg送料無料11,940円！楽天年間ランキング5年連続1位！カット生ずわい蟹600g/総重量800g かに 蟹 カニ ズワイガニ ギフト 敬老の日 残暑見舞 【P】" class="card-img" loading="lazy">
+-  <h2>3箱で1箱タダ★5,970円OFFクーポンで総重量2.4kg送料無料11,940…</h2>
+-  <p class="price">¥5970</p>
++  <h2>甲羅組 カット生ずわい蟹600g</h2>
++  <p>銀箱1箱・総重量800g。量と配送の確認方法を解説</p>
+ </a>

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-09T12:54:07.740Z",
+  "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/kouragumi_10000367.html",
+  "status": "HOLD",
+  "approvedForPublication": false,
+  "artifact": {
+    "file": "approval-candidate.txt",
+    "sha256": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065",
+    "immutableBodyMatches": true,
+    "originalSha256": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3",
+    "originalCommit": "96fbc944eb0e2409faf85629433e0b70ebd09e41",
+    "foundationCommit": "1e6b021f6fc11abd5176db28dcbc346a415bb2d0",
+    "releaseDependencyMerged": false
+  },
+  "rebind": {
+    "method": "The entire editorial body and the issued merchant link matched the original byte for byte. Each inherited page quote was found in both copies and its archived source was independently cross-checked. Source observation dates were carried over unchanged.",
+    "originalHistoricalScore": 85,
+    "carriedEvidenceIds": [
+      "dec08-primary-spec-comparison-kouragumi",
+      "dec08-public-search-intent-kouragumi",
+      "dec08-supported-kouragumi-evidence",
+      "dec08-supported-kouragumi-originalAnalysis"
+    ],
+    "performance": "New measurements on the exact instrumented bytes. The GA4 loader was blocked and the events counted locally only.",
+    "merchantDesktop": "Existing administrator observation, no repeat request.",
+    "merchantSmartphone": "UNKNOWN"
+  },
+  "comparativeScope": {
+    "corpus": "Existing published pages reviewed against their archived same-SKU catalog data",
+    "base": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "sourceTraceSha256": "26399ab0682da07016c592152078d8d3925921df1ea4d4a0039a3c097c01e4ee",
+    "findings": {
+      "comparedPages": 4,
+      "maxSimilarity": 0.037298387096774195,
+      "doorwayPages": 0,
+      "thinPages": 3
+    },
+    "proposedEditsAffectCurrentCorpus": false
+  },
+  "quality": {
+    "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065",
+    "score": 85,
+    "threshold": 80,
+    "status": "FAIL",
+    "hardGates": {
+      "affiliateCompliance": "PASS",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "FAIL",
+      "requiredEvidence": "PASS"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-public-search-intent-kouragumi"
+        ]
+      },
+      "originalAnalysis": {
+        "points": 20,
+        "maxPoints": 20,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-supported-kouragumi-originalAnalysis"
+        ]
+      },
+      "comparisonSpecificity": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-primary-spec-comparison-kouragumi"
+        ]
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": 10,
+        "maxPoints": 10,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-supported-kouragumi-evidence"
+        ]
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec09-kouragumi-instrumented-mobile-lab"
+        ]
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "scaledContentRisk: FAIL"
+    ],
+    "warnings": [
+      "freshness: UNKNOWN",
+      "ctaFit: UNKNOWN"
+    ],
+    "evidence": [
+      {
+        "id": "dec08-primary-spec-comparison-kouragumi",
+        "sourceRef": "2026-12-08の比較。甲羅組とYAMATOの規格で本文の内容量・総重量の差と、比較可能な条件を照合 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/",
+        "observedAt": "2026-12-07T14:55:24+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "comparisonSpecificity",
+        "observation": {
+          "pageQuote": "甲羅組はカット生ずわい蟹の銀箱1箱・内容量600g。YAMATOにはボイルタラバ蟹の1kg規格があります。鍋で用意する場合は生とボイルで調理手順が異なります。",
+          "comparedProducts": 2,
+          "comparisonCriteria": 2
+        },
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065"
+      },
+      {
+        "id": "dec08-public-search-intent-kouragumi",
+        "sourceRef": "2026-12-08 19:34 JSTの日本・日本語公開検索。「甲羅組 カット生ずわい蟹 600g」上位5件 | https://store.shopping.yahoo.co.jp/kouragumi/100241.html | https://www.qoo10.jp/gmkt.inc/Goods/Goods.aspx?goodscode=1091184105 | https://store.shopping.yahoo.co.jp/kouragumi/100005.html | https://anamall.ana.co.jp/shop/g/g0287-100005a/ | https://wester-mall.westjr.co.jp/gourmet/seafood-processed-seafood/seafood/crab/537febb7-3c49-4a29-a502-cd98efde4623.html",
+        "observedAt": "2026-12-08T19:34:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "searchIntentFit",
+        "observation": {
+          "query": "甲羅組 カット生ずわい蟹 600g",
+          "reviewedResults": 5,
+          "intent": "TRANSACTIONAL",
+          "pageQuote": "甲羅組カット生ずわい蟹の内容量とボイルタラバ蟹との違いを比較し、配送先で確認したい条件をまとめました。"
+        },
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065"
+      },
+      {
+        "id": "dec08-supported-kouragumi-evidence",
+        "sourceRef": "2026-12-08照合。甲羅組・YAMATOの規格、重量比較、追加料金、注文条件、解凍を確認 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/ | https://www.rakuten.ne.jp/gold/kouragumi/announcements/add-shipping/ | https://www.rakuten.co.jp/kouragumi/info2.html | https://www.youtube.com/watch?v=ci7mDvufU40",
+        "observedAt": "2026-12-08T10:40:35+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "evidence",
+        "observation": {
+          "pageQuote": "銀箱は総重量800gから内容量600gを引くと200g差で、総重量の25％です。これは表示上の差です。YAMATOの1kg規格と可食量を比べるには、両商品の重量の定義を揃える必要があります。定義が揃わない場合は可食量の大小を判断せず、生・ボイルの別と用途で選びます。",
+          "checkedClaims": 6,
+          "supportedClaims": 6,
+          "supportedClaimIds": [
+            "crab-spec",
+            "crab-alternative",
+            "crab-weight-method",
+            "crab-shipping",
+            "crab-cancel",
+            "crab-thaw"
+          ]
+        },
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065"
+      },
+      {
+        "id": "dec08-supported-kouragumi-originalAnalysis",
+        "sourceRef": "2026-12-08の比較。甲羅組とYAMATOの規格で本文の内容量・総重量の差と、比較可能な条件を照合 | https://kouragumi.com/c/all_item/kani/100005 | https://item.rakuten.co.jp/sfd-ymt/869808/",
+        "observedAt": "2026-12-08T10:40:35+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "originalAnalysis",
+        "observation": {
+          "pageQuote": "銀箱は総重量800gから内容量600gを引くと200g差で、総重量の25％です。これは表示上の差です。YAMATOの1kg規格と可食量を比べるには、両商品の重量の定義を揃える必要があります。定義が揃わない場合は可食量の大小を判断せず、生・ボイルの別と用途で選びます。",
+          "method": "COMPARATIVE_ANALYSIS",
+          "independentInputs": 2,
+          "reproducible": true,
+          "methodInputs": [
+            "https://kouragumi.com/c/all_item/kani/100005",
+            "https://item.rakuten.co.jp/sfd-ymt/869808/"
+          ],
+          "calculation": {
+            "labelledGrossGrams": 800,
+            "labelledContentGrams": 600,
+            "differenceGrams": 200,
+            "grossDifferencePercent": 25
+          }
+        },
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065"
+      },
+      {
+        "id": "dec09-kouragumi-existing-peer-scope",
+        "sourceRef": "Dec 9 JST independent comparison-source-trace.json and independent-editorial-review.md; base 6e181c6db3f8d2bacb3ec605f8a85e718b093100; limited existing peer cohort.",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "scaledContentRisk",
+        "observedAt": "2026-12-09T00:00:00+09:00",
+        "observedAtPrecision": "DATE",
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065",
+        "observation": {
+          "comparedPages": 4,
+          "maxSimilarity": 0.037298387096774195,
+          "doorwayPages": 0,
+          "thinPages": 3
+        }
+      },
+      {
+        "id": "dec09-kouragumi-instrumented-mobile-lab",
+        "sourceRef": "Instrumented Chromium offline lab, kouragumi-mobile-lab.json. Timestamp is the capture file write time.",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "performance",
+        "observedAt": "2026-12-09T12:51:05.599Z",
+        "targetHash": "758237ebc00fa5cb427681d6454cc4b44d29408dc44fcb7946216f463a283065",
+        "observation": {
+          "device": "MOBILE",
+          "lcpMs": 596,
+          "inpMs": 88,
+          "cls": 0
+        }
+      }
+    ]
+  }
+}
