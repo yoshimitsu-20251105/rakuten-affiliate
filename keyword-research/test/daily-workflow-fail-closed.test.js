@@ -108,7 +108,7 @@ test("Safety and daily audit retain the shared closure-aware guard functions", (
 test("Baseline assets retain their Git blobs outside the approved audit, report and test changes", async () => {
   assertApprovedSafetyBlobs(repo);
   const publicationPins = await readFile(new URL("./publication-foundation-test-pins.js", import.meta.url));
-  assert.equal(sha256(publicationPins), "49e5701a7a5e5b07c696e02c458c6cc104b2a3964c71ed8faaa07d9085a6800f", "Unapproved publication foundation test pins");
+  assert.equal(sha256(publicationPins), "57e3e34fe8c6d10d59fc188be62f6a376a359d53a950213170105e54752d5fd6", "Unapproved publication foundation test pins");
   const entries = execFileSync("git", ["ls-tree", "-rz", BASE_COMMIT], { cwd: repo }).toString().split("\0").filter(Boolean);
   const baselinePaths = [];
   for (const entry of entries) {

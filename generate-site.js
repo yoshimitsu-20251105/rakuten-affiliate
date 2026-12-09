@@ -1,24 +1,29 @@
 // selected-products.json の内容から、シンプルな静的サイト(/docs)を生成する。
 // 実行のたびに articles-data.json に商品を蓄積し、サイト全体を再生成する。
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scoreItem } from "./lib/quality-score.js";
 import { SITE_URL } from "./lib/site-config.js";
 import { loadSearchTrialConfig } from "./lib/search-trial-config.js";
 import { contentHash, resolveLastmods, loadLastmodManifest, loadLegacySitemapPaths } from "./lib/sitemap-lastmod.js";
 import { toJstIsoDate, snapshotNoticeHtml } from "./lib/snapshot-date.js";
-import { loadPublicationProtection, retainProtectedCards } from "./lib/publication-protection.js";
+import { loadPublicationProtection, retainProtectedCards, verifyPublicationProtection } from "./lib/publication-protection.js";
+import { preflightPublicationPaths, publicationPathKey, writePublicationPlan } from "./lib/publication-output.js";
 import { renderGa4PageTags } from "./lib/affiliate-measurement.js";
 
 const SITE_TITLE = "楽天トレンドセレクト";
 const ARTICLES_DATA_FILE = new URL("./articles-data.json", import.meta.url);
 const SITEMAP_LASTMOD_FILE = new URL("./sitemap-lastmod.json", import.meta.url);
 const DOCS_DIR = new URL("./docs/", import.meta.url);
-const ARTICLES_DIR = new URL("./docs/articles/", import.meta.url);
-const RANKING_DIR = new URL("./docs/rankings/", import.meta.url);
+const PROJECT_ROOT = fileURLToPath(new URL("./", import.meta.url));
 const DOCS_DIR_PATH = fileURLToPath(DOCS_DIR);
-const PUBLICATION_PROTECTION_FILE = new URL("./publication-protection.json", import.meta.url);
+const STATIC_PATHS = [
+  "articles-data.json", "selected-products.json", "sitemap-lastmod.json",
+  "keyword-research/search-trial-pages.json", "publication-protection.json",
+  "docs/index.html", "docs/robots.txt", "docs/sitemap.xml",
+];
 // 【2026-09-10 検索公開試験対応】Phase 3B(人間承認済み)ページのうち、検索公開試験の
 // 対象として明示的に承認されたものの一覧(手動管理、docs/配下ではなくリポジトリに
 // コミットされるファイル)。keyword-research/output/ はgitignore対象のため、
@@ -534,18 +539,6 @@ function indexPage(items, rankingGroups) {
   });
 }
 
-function sitemapUrls(items, rankingGroups, searchTrialPages = []) {
-  return [
-    `${SITE_URL}/index.html`,
-    ...items.map((item) => `${SITE_URL}/articles/${item.itemCode.replace(/[^a-zA-Z0-9_-]/g, "_")}.html`),
-    ...rankingGroups.map((g) => `${SITE_URL}/rankings/${g.slug}.html`),
-    ...(rankingGroups.length ? [`${SITE_URL}/rankings/all.html`] : []),
-    // 【2026-09-10 検索公開試験対応】Phase 3B検索公開試験ページのうち sitemapEnabled
-    // のものだけをサイトマップへ追加する(個別に停止できる設計)。
-    ...searchTrialPages.filter((p) => p.sitemapEnabled).map((p) => `${SITE_URL}/${p.path}`),
-  ];
-}
-
 // lastmodByPath: SITE_URLからの相対パス → { hash, lastmod }。lastmodがnullの場合は<lastmod>を出力しない
 // (実際の更新日が分からないURLに誤った日付を出さない)。
 function sitemapXml(urls, lastmodByPath) {
@@ -564,26 +557,32 @@ function robotsTxt() {
 
 const ROBOTS_NOINDEX_META = '<meta name="robots" content="noindex,nofollow">';
 
-// 【2026-09-10 検索公開試験対応】検索インデックスの許可・停止を
-// keyword-research/search-trial-pages.json の searchIndexEnabled だけで完結させる
-// ため、対象ページ(generate-site.jsが生成するものではなく、Phase 3Bの公開CLIが
-// 生成した静的HTML)のrobots metaタグを、日次再生成のたびに設定へ同期する。
-// 内容に変更が無い場合は書き込まない(不要な差分・mtime変化を避ける)。
-async function enforceSearchTrialRobotsMeta(searchTrialPages, docsDirPath) {
-  for (const p of searchTrialPages) {
-    const filePath = `${docsDirPath}${p.path}`;
-    const html = await readFile(filePath, "utf-8");
-    const hasRobotsMeta = html.includes(ROBOTS_NOINDEX_META);
-    let updated = html;
-    if (p.searchIndexEnabled && hasRobotsMeta) {
-      updated = html.replace(new RegExp(`${ROBOTS_NOINDEX_META}\\n?`), "");
-    } else if (!p.searchIndexEnabled && !hasRobotsMeta) {
-      updated = html.replace(/(<meta name="viewport"[^>]*>\n)/, `$1${ROBOTS_NOINDEX_META}\n`);
-    }
-    if (updated !== html) {
-      await writeFile(filePath, updated, "utf-8");
-    }
+// 既存の検索公開試験ページは、書き込み前にrobotsの変更とsite mapの
+// ハッシュを計画する。本体が未変更なら更新時刻も変更しない。
+function searchTrialHtml(html, { path, searchIndexEnabled }) {
+  const canonicals = [];
+  for (const [tag] of html.matchAll(/<!--[\s\S]*?(?:-->|$)|<link\b(?:"[^"]*"|'[^']*'|[^'"<>])*>/gi)) {
+    if (tag.startsWith("<!--")) continue;
+    const attrs = new Map([...tag.slice(5, -1).matchAll(
+      /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)
+    ].map(([, key, double, single, bare]) => [key.toLowerCase(), double ?? single ?? bare ?? ""]));
+    if (attrs.get("rel")?.toLowerCase().split(/\s+/).includes("canonical")) canonicals.push(attrs.get("href"));
   }
+  const target = `${SITE_URL}/${path}`;
+  if (canonicals.length && (canonicals.length !== 1 ||
+      !canonicals[0] || URL.parse(canonicals[0], target)?.href !== new URL(target).href)) {
+    throw new Error(`PUBLICATION_PROTECTION_CANONICAL: ${path}`);
+  }
+  const hasRobotsMeta = html.includes(ROBOTS_NOINDEX_META);
+  if (searchIndexEnabled && hasRobotsMeta) {
+    return html.replace(new RegExp(`${ROBOTS_NOINDEX_META}\\n?`), "");
+  }
+  if (!searchIndexEnabled && !hasRobotsMeta) {
+    const updated = html.replace(/(<meta name="viewport"[^>]*>\n)/, `$1${ROBOTS_NOINDEX_META}\n`);
+    if (updated === html) throw new Error(`PUBLICATION_PROTECTION_ROBOTS: ${path}`);
+    return updated;
+  }
+  return html;
 }
 
 // matchedKeywordが同じ商品同士をグループ化し、3件以上集まったジャンルのみランキングページを作る
@@ -660,6 +659,7 @@ function buildRankingGroups(articles) {
 }
 
 async function main() {
+  await preflightPublicationPaths(PROJECT_ROOT, STATIC_PATHS);
   // 【2026-09-10 検索公開試験対応・fail closed】設定ファイルの検証はdocs/への書き込みを
   // 一切行う前に済ませる。設定ファイル自体が存在しない場合だけ「試験ページなし」を許可し、
   // それ以外の不正はここでサイト生成全体を中止する(壊れた設定のまま静かに生成しない)。
@@ -701,54 +701,71 @@ async function main() {
 
   const rankingGroups = buildRankingGroups(articles);
   const rankingSlugByKeyword = new Map(rankingGroups.map((g) => [g.title, g.slug]));
-  const protection = await loadPublicationProtection(PUBLICATION_PROTECTION_FILE, DOCS_DIR_PATH);
-  const urls = sitemapUrls(articles, rankingGroups, searchTrialPages);
-  for (const path of protection.pages.keys()) {
-    if (urls.filter((url) => url === `${SITE_URL}/${path}`).length !== 1) {
-      throw new Error(`PUBLICATION_PROTECTION_SITEMAP: ${path}`);
-    }
+  const protection = await loadPublicationProtection(PROJECT_ROOT);
+  const pages = [];
+  const pageKeys = new Set();
+  function addPage(path, render, trial) {
+    const key = publicationPathKey(path);
+    if (pageKeys.has(key)) throw new Error(`PUBLICATION_PROTECTION_CANONICAL_COLLISION: ${path}`);
+    pageKeys.add(key);
+    pages.push({ path, render, trial });
   }
-  for (const { path, searchIndexEnabled } of searchTrialPages) {
-    const protectedHtml = protection.pages.get(path);
-    if (protectedHtml !== undefined && protectedHtml.includes(ROBOTS_NOINDEX_META) === searchIndexEnabled) {
-      throw new Error(`PUBLICATION_PROTECTION_ROBOTS: ${path}`);
-    }
-  }
-  const home = retainProtectedCards(indexPage(articles, rankingGroups), protection.cards);
 
-  await mkdir(ARTICLES_DIR, { recursive: true });
-  await mkdir(RANKING_DIR, { recursive: true });
-
+  addPage("index.html", () => retainProtectedCards(indexPage(articles, rankingGroups), protection.cards));
   for (const item of articles) {
     const fileName = item.itemCode.replace(/[^a-zA-Z0-9_-]/g, "_") + ".html";
-    if (protection.pages.has(`articles/${fileName}`)) continue;
-    await writeFile(new URL(fileName, ARTICLES_DIR), articlePage(item, articles, rankingSlugByKeyword));
+    addPage(`articles/${fileName}`, () => articlePage(item, articles, rankingSlugByKeyword));
   }
-
   for (const g of rankingGroups) {
-    if (protection.pages.has(`rankings/${g.slug}.html`)) continue;
-    await writeFile(new URL(g.slug + ".html", RANKING_DIR), rankingPage(g.title, g.slug, g.items));
+    addPage(`rankings/${g.slug}.html`, () => rankingPage(g.title, g.slug, g.items));
+  }
+  if (rankingGroups.length) {
+    addPage("rankings/all.html", () => hubPage(rankingGroups, searchTrialPages.filter((p) => p.internalLinkEnabled)));
+  }
+  for (const trial of searchTrialPages) addPage(trial.path, undefined, trial);
+
+  const sitemapPaths = pages.filter(({ trial }) => !trial || trial.sitemapEnabled).map(({ path }) => path);
+  const sitePaths = new Set(sitemapPaths);
+  for (const path of protection.pages.keys()) {
+    if (!sitePaths.has(path)) throw new Error(`PUBLICATION_PROTECTION_SITEMAP: ${path}`);
   }
 
-  if (rankingGroups.length && !protection.pages.has("rankings/all.html")) {
-    await writeFile(new URL("all.html", RANKING_DIR), hubPage(rankingGroups, searchTrialPages.filter((p) => p.internalLinkEnabled)));
+  // Preflight the complete paths before reading any unmanaged trial HTML.
+  // Render and hash the entire plan before opening any output for writing.
+  const observed = [...STATIC_PATHS, ...pages.map(({ path }) => `docs/${path}`)];
+  await preflightPublicationPaths(PROJECT_ROOT, observed);
+  const writes = new Map();
+  const pageHashes = new Map();
+  for (const { path, render, trial } of pages) {
+    const file = `docs/${path}`;
+    const approved = protection.pages.get(path);
+    if (approved !== undefined) {
+      if (trial && searchTrialHtml(approved, trial) !== approved) {
+        throw new Error(`PUBLICATION_PROTECTION_ROBOTS: ${path}`);
+      }
+      pageHashes.set(path, contentHash(approved));
+    } else if (trial) {
+      const current = await readFile(join(PROJECT_ROOT, file), "utf8");
+      const next = searchTrialHtml(current, trial);
+      if (next !== current) writes.set(file, next);
+      pageHashes.set(path, contentHash(next));
+    } else {
+      const html = render();
+      writes.set(file, html);
+      pageHashes.set(path, contentHash(html));
+    }
   }
 
-  await writeFile(new URL("index.html", DOCS_DIR), home);
-  await writeFile(new URL("robots.txt", DOCS_DIR), robotsTxt());
-  await writeFile(ARTICLES_DATA_FILE, JSON.stringify(articles, null, 2));
-  await enforceSearchTrialRobotsMeta(searchTrialPages.filter((page) => !protection.pages.has(page.path)), DOCS_DIR_PATH);
-  await loadPublicationProtection(PUBLICATION_PROTECTION_FILE, DOCS_DIR_PATH);
-
-  // sitemapはページ本体の書き込み(robots meta同期を含む)が全て終わってから、実際のHTMLを基に作る。
-  const hashedPages = [];
-  for (const u of urls) {
-    const path = u.slice(SITE_URL.length + 1);
-    hashedPages.push({ path, hash: contentHash(await readFile(`${DOCS_DIR_PATH}${path}`, "utf-8")) });
-  }
+  const urls = sitemapPaths.map((path) => `${SITE_URL}/${path}`);
+  const hashedPages = sitemapPaths.map((path) => ({ path, hash: pageHashes.get(path) }));
   const lastmods = resolveLastmods(hashedPages, previousLastmods, TODAY_ISO, legacySitemapPaths);
-  await writeFile(new URL("sitemap.xml", DOCS_DIR), sitemapXml(urls, lastmods));
-  await writeFile(SITEMAP_LASTMOD_FILE, JSON.stringify(lastmods, null, 2) + "\n");
+  writes.set("docs/robots.txt", robotsTxt());
+  writes.set("articles-data.json", JSON.stringify(articles, null, 2));
+  writes.set("docs/sitemap.xml", sitemapXml(urls, lastmods));
+  writes.set("sitemap-lastmod.json", JSON.stringify(lastmods, null, 2) + "\n");
+  await verifyPublicationProtection(PROJECT_ROOT, protection.manifestHash);
+  await writePublicationPlan(PROJECT_ROOT, writes, observed);
+  await verifyPublicationProtection(PROJECT_ROOT, protection.manifestHash);
 
   console.log(`サイト生成完了: 記事${articles.length}件、ランキングページ${rankingGroups.length}件 → docs/`);
   if (searchTrialPages.length) {

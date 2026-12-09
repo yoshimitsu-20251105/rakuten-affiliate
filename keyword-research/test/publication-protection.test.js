@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, unlink, writeFile } from "node:fs/promises";
+import { cp, link, lstat, mkdir, mkdtemp, readFile, readdir, readlink, rename, rm, symlink, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { publicationPathKey } from "../../lib/publication-output.js";
 import { contentHash, parseSitemapPaths } from "../../lib/sitemap-lastmod.js";
 
 const PROJECT = fileURLToPath(new URL("../../", import.meta.url));
@@ -16,6 +17,9 @@ const EXPERIMENT_PAGE = "rankings/senior-cat-food.html";
 const PRODUCT_CODES = ["kanidokoro:10000048", "kouragumi:10000367"];
 const PRODUCT_PAGES = PRODUCT_CODES.map((code) => `articles/${code.replace(":", "_")}.html`);
 const SITE_OUTPUTS = ["articles-data.json", "sitemap-lastmod.json"];
+const ORDINARY_ARTICLE = "docs/articles/ordinary_item.html";
+const SEARCH_TRIAL_CONFIG = "keyword-research/search-trial-pages.json";
+const VICTIM_DIR = "outside-publication";
 const MEASUREMENT_ID = "G-FIXTURE123";
 const CATALOG_KEYWORD = "グレインフリー 国産 ドッグフード";
 
@@ -138,21 +142,23 @@ async function fixture(t) {
 }
 
 async function snapshotOutputs(root, includeMtime = false) {
-  const paths = [...SITE_OUTPUTS];
-  const dirs = ["docs"];
-  while (dirs.length) {
-    const dir = dirs.pop();
-    for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
-      const path = join(dir, entry.name);
-      if (entry.isDirectory()) dirs.push(path);
-      else paths.push(path);
-    }
-  }
-  const entries = await Promise.all(paths.sort().map(async (path) => {
+  const entries = [];
+  const pending = [...SITE_OUTPUTS, "docs", VICTIM_DIR];
+  while (pending.length) {
+    const path = pending.pop();
     const file = join(root, path);
-    const hash = sha256(await readFile(file));
-    return [path, includeMtime ? { hash, mtime: (await stat(file, { bigint: true })).mtimeNs } : hash];
-  }));
+    const stat = await lstat(file, { bigint: true }).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+      return undefined;
+    });
+    if (!stat) continue;
+    if (stat.isDirectory()) {
+      pending.push(...(await readdir(file)).map((name) => join(path, name)));
+    }
+    const hash = stat.isSymbolicLink() ? `link:${await readlink(file)}` :
+      stat.isDirectory() ? "directory" : sha256(await readFile(file));
+    entries.push([path, includeMtime ? { hash, mtime: stat.mtimeNs, links: stat.nlink } : hash]);
+  }
   return Object.fromEntries(entries);
 }
 
@@ -189,6 +195,26 @@ test("generate-site: 3連続の再生成で承認済み記事・カード・既�
   }
 });
 
+test("生成パスはUnicode正規形とWindowsで使えるファイル名に限定する", () => {
+  assert.equal(publicationPathKey("docs/rankings/パスタ.html"), "DOCS/RANKINGS/パスタ.HTML");
+  for (const path of [
+    "docs/rankings/ハ\u309aスタ.html", "docs/articles/CON.html",
+    "docs/articles/Com¹.html", "docs/articles/product.html:stream",
+    "docs/articles/product.html.", "docs\\articles\\product.html",
+  ]) assert.throws(() => publicationPathKey(path), /PUBLICATION_PROTECTION_INVALID_PATH/);
+});
+
+async function aliasToArchivedCopy(root, output, kind) {
+  const victimDir = join(root, VICTIM_DIR);
+  await mkdir(victimDir);
+  const target = join(victimDir, "keep");
+  const file = join(root, output);
+  await cp(file, target);
+  await unlink(file);
+  if (kind === "hard") await link(target, file);
+  else await symlink(target, file, "file");
+}
+
 const invalidCases = {
   "保護ファイルの変更": async (root) => {
     await writeFile(join(root, "docs", PRODUCT_PAGES[0]), "意図しない差替え");
@@ -212,10 +238,72 @@ const invalidCases = {
     await writeJson(root, LOCK_FILE, lock);
   },
   "保護ページと実験設定の矛盾": async (root) => {
-    const path = "keyword-research/search-trial-pages.json";
-    const config = await jsonAt(root, path);
+    const config = await jsonAt(root, SEARCH_TRIAL_CONFIG);
     config.pages[0].searchIndexEnabled = false;
-    await writeJson(root, path, config);
+    await writeJson(root, SEARCH_TRIAL_CONFIG, config);
+  },
+  "生成記事が保護記事へのシンボリックリンク": async (root) => {
+    const article = join(root, ORDINARY_ARTICLE);
+    await unlink(article);
+    await symlink(join(root, "docs", PRODUCT_PAGES[0]), article, "file");
+  },
+  "記事の親ディレクトリがジャンクションまたはシンボリックリンク": async (root) => {
+    const directory = join(root, "docs", "articles");
+    const target = join(root, VICTIM_DIR);
+    await rename(directory, target);
+    await symlink(target, directory, process.platform === "win32" ? "junction" : "dir");
+  },
+  "生成の後半にあるsitemapが領域外ファイルとハードリンク": async (root) => {
+    await aliasToArchivedCopy(root, "docs/sitemap.xml", "hard");
+  },
+  "生成の最後にあるlastmodが領域外ファイルとハードリンク": async (root) => {
+    await aliasToArchivedCopy(root, "sitemap-lastmod.json", "hard");
+  },
+  "トップが領域外ファイルへのシンボリックリンク": async (root) => {
+    await aliasToArchivedCopy(root, "docs/index.html", "symbolic");
+  },
+  "robots.txtが領域外ファイルとハードリンク": async (root) => {
+    await aliasToArchivedCopy(root, "docs/robots.txt", "hard");
+  },
+  "商品台帳が領域外ファイルとハードリンク": async (root) => {
+    await aliasToArchivedCopy(root, "articles-data.json", "hard");
+  },
+  "記事ファイル名への変換で正規URLが重複": async (root) => {
+    const articles = await jsonAt(root, "articles-data.json");
+    await writeJson(root, "selected-products.json", [{ ...articles.at(-1), itemCode: "ordinary/item" }]);
+  },
+  "記事ファイル名の大文字小文字を無視すると正規URLが重複": async (root) => {
+    const articles = await jsonAt(root, "articles-data.json");
+    await writeJson(root, "selected-products.json", [{ ...articles.at(-1), itemCode: "ordinary:ITEM" }]);
+  },
+  "既存記事名の大文字小文字が生成先と衝突": async (root) => {
+    const middle = join(root, "docs", "articles", "temporary.html");
+    await rename(join(root, ORDINARY_ARTICLE), middle);
+    await rename(middle, join(root, "docs", "articles", "Ordinary_item.html"));
+  },
+  "検索試験のパスが上位ディレクトリに抜ける": async (root) => {
+    const config = await jsonAt(root, SEARCH_TRIAL_CONFIG);
+    config.pages[0].path = "rankings/../index.html";
+    await writeJson(root, SEARCH_TRIAL_CONFIG, config);
+  },
+  "検索試験と生成ランキングの正規URLが重複": async (root) => {
+    const config = await jsonAt(root, SEARCH_TRIAL_CONFIG);
+    config.pages.push({ ...config.pages[0], slug: "petfood-sougou", path: EXPERIMENT_RANKING });
+    await writeJson(root, SEARCH_TRIAL_CONFIG, config);
+  },
+  "後から読む検索試験HTMLのcanonicalが別のページを指す": async (root) => {
+    const config = await jsonAt(root, SEARCH_TRIAL_CONFIG);
+    const path = "rankings/late-trial.html";
+    config.pages.push({ ...config.pages[0], slug: "late-trial", path });
+    await writeJson(root, SEARCH_TRIAL_CONFIG, config);
+    await writeFile(join(root, "docs", path), `<link rel="canonical" href="${SITE}/${EXPERIMENT_PAGE}">\n`);
+  },
+  "検索試験のHTMLが保護記事とハードリンク": async (root) => {
+    const config = await jsonAt(root, SEARCH_TRIAL_CONFIG);
+    const path = "rankings/alias-trial.html";
+    config.pages.push({ ...config.pages[0], slug: "alias-trial", path });
+    await writeJson(root, SEARCH_TRIAL_CONFIG, config);
+    await link(join(root, "docs", EXPERIMENT_PAGE), join(root, "docs", path));
   },
 };
 
@@ -227,7 +315,7 @@ for (const [name, tamper] of Object.entries(invalidCases)) {
     const result = runGenerator(root);
     assert.ifError(result.error);
     assert.equal(result.status, 1, result.stdout || result.stderr);
-    assert.match(result.stderr, /PUBLICATION_PROTECTION_|publication-protection\.json/);
+    assert.match(result.stderr, /PUBLICATION_PROTECTION_|publication-protection\.json|検索公開試験設定が不正/);
     assert.deepEqual(await snapshotOutputs(root, true), before);
   });
 }
