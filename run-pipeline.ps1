@@ -15,32 +15,39 @@ function Invoke-LocalPipelineStep {
     param([string]$Name, [string[]]$Arguments)
     Write-PipelineLog "$Name START"
 
-    # Keep native output separate from stage status. Windows PowerShell 5.1 can
-    # treat redirected native stderr as a PowerShell error.
-    $stdoutPath = $null
-    $stderrPath = $null
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = $nodeExe
+    # All arguments are fixed flags and script basenames defined below.
+    $startInfo.Arguments = $Arguments -join " "
+    $startInfo.WorkingDirectory = $repositoryRoot
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
+
+    $stepProcess = New-Object System.Diagnostics.Process
+    $stepProcess.StartInfo = $startInfo
     try {
-        $stdoutPath = [System.IO.Path]::GetTempFileName()
-        $stderrPath = [System.IO.Path]::GetTempFileName()
-        $stepProcess = Start-Process -FilePath $nodeExe -ArgumentList $Arguments -WorkingDirectory $repositoryRoot -NoNewWindow -Wait -PassThru -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath
-        $exitCode = $stepProcess.ExitCode
-        if ($null -eq $exitCode) {
-            throw "NATIVE_EXIT_CODE_UNAVAILABLE"
+        if (-not $stepProcess.Start()) {
+            throw "NATIVE_PROCESS_NOT_STARTED"
         }
+        # Drain both pipes concurrently, without logging process output.
+        $stdoutDrain = $stepProcess.StandardOutput.BaseStream.CopyToAsync([System.IO.Stream]::Null)
+        $stderrDrain = $stepProcess.StandardError.BaseStream.CopyToAsync([System.IO.Stream]::Null)
+        $stepProcess.WaitForExit()
+        [void]$stdoutDrain.GetAwaiter().GetResult()
+        [void]$stderrDrain.GetAwaiter().GetResult()
+        $exitCode = $stepProcess.ExitCode
         Write-PipelineLog "$Name EXIT_CODE=$exitCode"
         return $exitCode
     }
     finally {
-        foreach ($path in @($stdoutPath, $stderrPath)) {
-            if ($null -ne $path) {
-                Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
-            }
-        }
+        $stepProcess.Dispose()
     }
 }
 
 try {
-    $nodeExe = (Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
+    $nodeExe = Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1 -ExpandProperty Source
     $steps = @(
         @{ Name = "SELECT_PRODUCTS"; Arguments = @("--env-file-if-exists=.env", "select-products.js") }
         @{ Name = "GENERATE_SITE"; Arguments = @("--env-file-if-exists=.env", "generate-site.js") }

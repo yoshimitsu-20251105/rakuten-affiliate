@@ -13,7 +13,7 @@ const paths = [...approvedSafetyBlobs.keys()];
 test("the approved blob list itself matches its reviewed Git blob", async () => {
   const bytes = await readFile(new URL("./approved-safety-blobs.js", import.meta.url));
   const id = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
-  assert.equal(id, "cc94923a84df21ab8fa0ae3057f8a8ed9ab8c94d", "Unapproved change to the safety blob list");
+  assert.equal(id, "6dee5fc6bc9564fc0ada73fb113f2cd968764922", "Unapproved change to the safety blob list");
 });
 
 for (const changed of [[paths[0]], [paths[1]], ["publication-protection.json"],

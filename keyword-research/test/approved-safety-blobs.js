@@ -8,7 +8,7 @@ export const approvedSafetyBlobs = new Map([
   ["keyword-research/test/revenue-protection-helpers.js", "4ce9d8ffcaa1cd9ad9f0603c4b164773ed5e7cb4"],
   // Publication foundation: exact reviewed code, lock and fixture setup bytes.
   ["generate-site.js", "3f7072c2c96964998384e103508b452293bc97c0"],
-  ["run-pipeline.ps1", "d811e63b938a83874ac2388059f777370301718c"],
+  ["run-pipeline.ps1", "3c140ea4feddaa973f223a17226555d40111ab8b"],
   ["lib/affiliate-measurement.js", "db9ead92ea9b9175d1118091c69f3319286ad088"],
   ["lib/publication-protection.js", "1532b014e4604741a6490e84ee2b8e1ac437ee22"],
   ["publication-protection.json", "959bccdf65411c511ba41279a0878f31b56570a9"],

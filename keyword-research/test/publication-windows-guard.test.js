@@ -11,7 +11,12 @@ test("Windows preparation runner is local-only and stops at a failing native ste
   const source = runner.toString("utf8");
   assert.match(source, /\$repositoryRoot = \$PSScriptRoot/);
   assert.match(source, /Get-Command node\.exe -CommandType Application/);
-  assert.match(source, /Start-Process -FilePath \$nodeExe -ArgumentList \$Arguments -WorkingDirectory \$repositoryRoot -NoNewWindow -Wait -PassThru/);
+  assert.match(source, /System\.Diagnostics\.ProcessStartInfo/);
+  assert.match(source, /\$startInfo\.WorkingDirectory = \$repositoryRoot/);
+  assert.match(source, /\$startInfo\.UseShellExecute = \$false/);
+  assert.match(source, /\$stepProcess\.WaitForExit\(\)/);
+  assert.match(source, /StandardOutput\.BaseStream\.CopyToAsync/);
+  assert.match(source, /StandardError\.BaseStream\.CopyToAsync/);
   assert.match(source, /\$exitCode = \$stepProcess\.ExitCode/);
   assert.match(source, /"--env-file-if-exists=\.env", "generate-site\.js"/);
   assert.match(source, /if \(\$exitCode -ne 0\) \{[^}]*exit \$exitCode/);
@@ -59,12 +64,12 @@ process.exit(${scenario.failure === stages[index] ? scenario.code : 0});
         "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", join(repo, "run-pipeline.ps1"),
       ], { cwd: root, env, encoding: "utf8", timeout: 45_000 });
       assert.ifError(result.error);
-      assert.equal(result.status, scenario.code, result.stderr);
+      const log = await readFile(join(repo, "pipeline.log"), "utf8").catch(() => "NO_STAGE_LOG");
+      assert.equal(result.status, scenario.code, result.stderr + log);
       assert.doesNotMatch(result.stdout + result.stderr, new RegExp(marker));
 
       const invoked = (await readFile(join(repo, "invocations.log"), "utf8")).trim().split("\n");
       assert.deepEqual(invoked, stages.slice(0, scenario.invoked));
-      const log = await readFile(join(repo, "pipeline.log"), "utf8");
       assert.doesNotMatch(log, new RegExp(marker));
       assert.equal(log.includes("LOCAL_PREPARATION_COMPLETE"), scenario.code === 0);
       if (scenario.failure) assert.match(log, new RegExp(`${scenario.failure} EXIT_CODE=${scenario.code}`));
