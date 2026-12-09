@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "status": "HOLD",
+  "product": {
+    "model": "H060522",
+    "jan": "4951272019497",
+    "pack": 2,
+    "retailer": "ケーズデンキ楽天市場店",
+    "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/guides/dainichi-h060522.html"
+  },
+  "artifacts": {
+    "previewSha256": "8b67b4873fe35a2e6bde98a8fcab1ddf3cf995a170b910f469c38a89cbda5b59",
+    "releaseCandidateSha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f"
+  },
+  "link": {
+    "provenance": "USER_OFFICIAL_AFFILIATE_DASHBOARD",
+    "declaredPcDestination": "https://item.rakuten.co.jp/ksdenki/4951272019497/",
+    "declaredMobileDestination": null,
+    "liveDesktop": "PASS",
+    "liveMobile": "UNKNOWN",
+    "liveDesktopEvidence": "ADMIN_REPORT_OF_SCREENSHOT_REVIEW"
+  },
+  "sellerLive": {
+    "price": "UNKNOWN",
+    "taxBasis": "UNKNOWN",
+    "stock": "UNKNOWN",
+    "shipping": "UNKNOWN",
+    "surcharge": "UNKNOWN",
+    "checkoutTotal": "UNKNOWN",
+    "deliveryDestination": "UNKNOWN",
+    "deliveryDate": "UNKNOWN",
+    "deliveryTerms": "UNKNOWN"
+  },
+  "quality": {
+    "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+    "score": 70,
+    "threshold": 80,
+    "status": "UNKNOWN",
+    "hardGates": {
+      "affiliateCompliance": "PASS",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "UNKNOWN",
+      "requiredEvidence": "UNKNOWN"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "originalAnalysis": {
+        "points": 20,
+        "maxPoints": 20,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-season-analysis"
+        ]
+      },
+      "comparisonSpecificity": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-comparison"
+        ]
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": 10,
+        "maxPoints": 10,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-admin-pc-delivery-notice-2026-12-09",
+          "dainichi-on-page-claims"
+        ]
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-chromium-mobile-lab"
+        ]
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "scaledContentRisk: UNKNOWN",
+      "requiredEvidence: UNKNOWN",
+      "Threshold not established"
+    ],
+    "warnings": [
+      "searchIntentFit: UNKNOWN",
+      "freshness: UNKNOWN",
+      "ctaFit: UNKNOWN"
+    ],
+    "evidence": [
+      {
+        "id": "dainichi-admin-pc-delivery-notice-2026-12-09",
+        "sourceRef": "review.json:adminDesktopObservation; 2026-12-09 JST administrator PC report of screenshot review",
+        "observedAt": "2026-12-09T00:00:00+09:00",
+        "observedAtPrecision": "DATE",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "evidence",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "pageQuote": "配送日時の指定とギフト対応はできません。複数の商品を同時に注文すると、すべて揃ってから発送されます。",
+          "checkedClaims": 3,
+          "supportedClaims": 3
+        }
+      },
+      {
+        "id": "dainichi-chromium-mobile-lab",
+        "sourceRef": "Exact review HTML; local Chromium touch emulation and Event Timing, recorded in mobileLab",
+        "observedAt": "2026-12-09T11:54:27.896Z",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "performance",
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "device": "MOBILE",
+          "lcpMs": 568,
+          "inpMs": 104,
+          "cls": 0
+        }
+      },
+      {
+        "id": "dainichi-comparison",
+        "appliesTo": "comparisonSpecificity",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://www.dainichi-net.co.jp/uploads/2026img/hd-lx1026_1226.pdf#page=23",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "pageQuote": "H060522は交換式の2個入りです。H060520はクエン酸洗浄・水洗いでお手入れする方式で、メーカー指定の使用・手入れ条件では最大5シーズンが目安です。",
+          "comparedProducts": 2,
+          "comparisonCriteria": 2
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      },
+      {
+        "id": "dainichi-on-page-claims",
+        "appliesTo": "evidence",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://item.rakuten.co.jp/dainichi-webshop/10001435/ · https://www.ksdenki.com/item?sku=4951272019497 · https://product.rakuten.co.jp/product/-/71579f628efb5af1f5e503d4a2a28a9e/ · https://www.dainichi-net.co.jp/uploads/2026img/hd-lx1026_1226.pdf#page=23 · https://item.rakuten.co.jp/ebest/4951272019497/",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "pageQuote": "ダイニチ純正の気化フィルター2個入りです。品番はH060522、JANは4951272019497です。",
+          "checkedClaims": 6,
+          "supportedClaims": 6
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      },
+      {
+        "id": "dainichi-season-analysis",
+        "appliesTo": "originalAnalysis",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://item.rakuten.co.jp/ebest/4951272019497/",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+        "observation": {
+          "pageQuote": "同じ使用条件で交換目安の約3カ月を2個分使うと、1箱は約6カ月分です。4カ月の加湿期間なら1個の目安を超えるため、2個入りで1箱が目安になります。使用時間や水質で交換時期は変わります。",
+          "method": "COMPARATIVE_ANALYSIS",
+          "independentInputs": 2,
+          "reproducible": true
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      }
+    ]
+  },
+  "seo": {
+    "status": "HOLD",
+    "checks": {
+      "scope": true,
+      "indexAllowed": true,
+      "selfCanonical": true,
+      "sitemapUnique": false,
+      "existingPage": false,
+      "inboundLink": false,
+      "internalLinks": true,
+      "sponsoredLinks": true,
+      "adDisclosure": true
+    }
+  },
+  "staticSeoScope": "CURRENT_SOURCE_TREE_PROPOSED_URL",
+  "approvedForPublication": false,
+  "asOf": "2026-12-09T11:54:27.896Z",
+  "media": {
+    "authorizedProductImage": "UNKNOWN",
+    "renderedImage": false,
+    "manufacturerGuide": "LINK_ONLY"
+  },
+  "duplicateScreen": {
+    "comparedPages": 435,
+    "candidateHash": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+    "sameModel": 0,
+    "sameJan": 0,
+    "sameMerchantSku": 0,
+    "maxMainSimilarity": 0.04893617021276596,
+    "maxEditorialSimilarity": 0.03406813627254509
+  },
+  "mobileLab": {
+    "sha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f",
+    "target": "releaseCandidate",
+    "device": "MOBILE_EMULATION",
+    "browser": "Chromium",
+    "cpuMultiplier": 4,
+    "network": {
+      "latencyMs": 80,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 95000
+    },
+    "observedInteractions": "Native compatibility disclosure toggle. Only Event Timing samples at or above 16 ms.",
+    "externalNavigation": "BLOCKED_BY_TEST",
+    "productionFieldMetrics": "UNKNOWN",
+    "rows": [
+      {
+        "width": 360,
+        "height": 780,
+        "lcpMs": 568,
+        "cls": 0,
+        "inpMs": 40,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 375,
+        "height": 667,
+        "lcpMs": 512,
+        "cls": 0,
+        "inpMs": 56,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "lcpMs": 444,
+        "cls": 0,
+        "inpMs": 104,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 797,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "lcpMs": 496,
+        "cls": 0,
+        "inpMs": 40,
+        "recordedInteractions": 4,
+        "initialCtaBottomCssPx": 670,
+        "touchAccordion": "PASS",
+        "sponsoredTapDispatchedAndBlocked": "PASS",
+        "horizontalOverflow": false
+      }
+    ],
+    "measurementComplete": true
+  },
+  "adminDesktopObservation": {
+    "observedOnJst": "2026-12-09",
+    "exactTime": "UNKNOWN",
+    "provenance": "Administrator opened the issued desktop advertisement. Screenshot confirmation is described in the user's report.",
+    "status": "PRODUCT_DETAIL_DISPLAYED",
+    "seller": "ケーズデンキ楽天市場店",
+    "matchingJan": "4951272019497",
+    "genuineReplacementFilterUnits": 2,
+    "displayedPriceJpy": 3477,
+    "displayedShipping": "送料無料",
+    "allowsDeliveryDateTimeSelection": false,
+    "allowsGiftService": false,
+    "combinedOrderDispatch": "発送は注文商品がすべて揃ってから",
+    "scope": "DATED_DESKTOP_SCREEN_OBSERVATION",
+    "releaseCandidateSha256": "b31cc3fc6d4fc87cf0d713935d5f5b68f4f208999647bf3223dc3551fa58595f"
+  }
+}
