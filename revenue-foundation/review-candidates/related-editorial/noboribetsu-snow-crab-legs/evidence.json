@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "existingPath": "docs/articles/f012301-noboribetsu_10001142.html",
+  "canonical": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/f012301-noboribetsu_10001142.html",
+  "catalogItemCode": "f012301-noboribetsu:10001142",
+  "sourceSnapshot": {
+    "revision": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "repositoryFile": "articles-data.json",
+    "snapshotDateJst": "2026-08-28",
+    "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/",
+    "sourceStatus": "HISTORICAL_CATALOG_SNAPSHOT",
+    "existingPageSha256": "5f016a446dbb2514f10bbaaf7038ab69a698bd866586ee055fb4b55b44733560"
+  },
+  "artifacts": {
+    "previewSha256": "d1a123f41ff1dd7ea38d73c4a22122c49596535932cc5860763d44ce9b8d1dc4"
+  },
+  "claims": [
+    {
+      "historicalClaim": "脚は冷凍ボイル・ハーフポーション",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "冷凍ボイルずわいがに足ハーフポーション600g",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/"
+    },
+    {
+      "historicalClaim": "単発600g、1,200g、2,400gの保存記録",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "冷凍ボイルずわいがに足ハーフポーション1,200g ・冷凍ボイルずわいがに足ハーフポーション2,400g",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/"
+    },
+    {
+      "historicalClaim": "定期便の1回600g・3回",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "冷凍ボイルずわいがに足ハーフポーション定期便：600g×3回お届け",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/"
+    },
+    {
+      "historicalClaim": "殻が部分的に残る・不揃いの可能性",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "殻を半分残している",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/"
+    },
+    {
+      "historicalClaim": "要冷凍と加工者",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "保存方法 要冷凍(-18℃以下で保存) 加工業者 丸勝水産株式会社北海道登別市",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931203/"
+    }
+  ],
+  "editorialAnalysis": [
+    {
+      "basis": "カタログ内容量・受取数の比較",
+      "derivation": "600 × 3 = 1800g。2400 ÷ 600 = 4。",
+      "decision": "一括保存量と全期間の受取総量を別々に比較。"
+    },
+    {
+      "basis": "脚の半むきと別SKUの爪の規格差",
+      "decision": "鍋の取り分けと爪だけを取り出して食べる用途を比較し、入数・欠けを申込み前に確認。"
+    }
+  ],
+  "unverified": [
+    "現在選択できる規格",
+    "寄附額または販売価格",
+    "在庫",
+    "送料・追加料金",
+    "発送と到着日",
+    "製品ごとの可食部重量",
+    "販売画面へのライブ到達",
+    "出荷までの日数",
+    "現在の定期便初回月・周期",
+    "脚の本数とロット原産地"
+  ],
+  "publicationApproved": false,
+  "note": "保存スナップショットを出典として本文の判断手順を作成。販売元の現在値・比較範囲全体・本番評価は未検証。"
+}

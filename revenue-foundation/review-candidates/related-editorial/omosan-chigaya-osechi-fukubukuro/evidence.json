@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "EDITORIAL_DRAFT_ONLY",
+  "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/omosan_10000665.html",
+  "sitePath": "docs/articles/omosan_10000665.html",
+  "itemCode": "omosan:10000665",
+  "baseCommit": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+  "sourceArticleSha256": "fcf3a502c4dd2ee39ce641887f3ae5e3d81e89109c2fc33fec061204db0b208f",
+  "replacementSha256": "9492ffb1e5bebf8b8a808b25e65a7c1973a98ff166cb3abbb129f67f908fcff8",
+  "sourceCatalog": {
+    "status": "HISTORICAL_SNAPSHOT",
+    "snapshotDateJst": "2026-09-30",
+    "itemCode": "omosan:10000665",
+    "sourceRef": "https://github.com/yoshimitsu-20251105/rakuten-affiliate/blob/6e181c6db3f8d2bacb3ec605f8a85e718b093100/articles-data.json",
+    "merchantUrl": "https://item.rakuten.co.jp/omosan/7347/",
+    "liveSourceCheck": "NOT_PERFORMED",
+    "historicalPrice": {
+      "amountJpy": 11155,
+      "snapshotDateJst": "2026-09-30",
+      "displayed": false,
+      "currentCheckoutVerified": false
+    }
+  },
+  "claims": [
+    {
+      "section": "配送と冷蔵",
+      "sourceField": "itemCaption",
+      "excerpt": "配送会社/温度帯 ヤマト運輸または佐川急便：クール便(冷蔵)配送業者はお選びいただけません",
+      "use": "希望する配送業者を前提にしない。現行の配送会社・受取枠は未確認。"
+    },
+    {
+      "section": "日時は保存時の表示",
+      "sourceField": "itemCaption",
+      "excerpt": "お届け日 2026年12月30・31日からお選びいただけます",
+      "use": "年末候補日から選ぶ形式の根拠。実際に予約できる日や在庫を保証しない。"
+    },
+    {
+      "section": "冷蔵保管",
+      "sourceField": "itemCaption",
+      "excerpt": "消費期限 2027年1月2日 保存方法 要冷蔵",
+      "use": "期限は史料に保持。本文は届いた商品の表示に従う。"
+    },
+    {
+      "section": "中身を選べない",
+      "sourceField": "itemCaption",
+      "excerpt": "おせちの種類はお選びいただけません",
+      "use": "冷蔵庫は候補の最大外寸、量は候補の下限を見る判断に使う。現行寸法は未確認。"
+    },
+    {
+      "section": "カードの請求時期",
+      "sourceField": "itemCaption",
+      "excerpt": "請求処理は、年末のおせち発送後に行います。",
+      "use": "年末更新や有効期限が近いカードは発送時の請求可否を確認。"
+    },
+    {
+      "section": "引き落とし",
+      "sourceField": "itemCaption",
+      "excerpt": "カード会社からの引き落としは、2027年1月以降となります。",
+      "use": "年越し決済は過去の案内。具体的な引落日は案内せず、今季の規約を再確認する。"
+    },
+    {
+      "section": "決済通知",
+      "sourceField": "itemCaption",
+      "excerpt": "お支払い方法変更のお願い",
+      "use": "現行の対応期限は保証せず、案内元の注文履歴で手続き・状態を確認する。"
+    },
+    {
+      "section": "同梱を確認",
+      "sourceField": "itemCaption",
+      "excerpt": "おせち料理以外の商品は同時に購入できかねます。",
+      "use": "一緒に頼めるかと、分けた場合の送料・着日を注文画面で確認。"
+    }
+  ],
+  "unknown": [
+    "現在の販売可否、実価格、課税・送料・支払総額",
+    "届け先別の到着枠と表示条件",
+    "現行の候補一覧、寸法、人数の下限とアレルゲン",
+    "現在有効な決済・キャンセル条件"
+  ],
+  "reviewNotes": [
+    "販売店の保存済み案内は配送業者、対象地域、年末候補日を記載。最新の条件として扱わない。",
+    "福袋の候補SKU・下限人数・最大寸法・注文時点の支払方法は未確認。"
+  ],
+  "consumerAction": "販売条件を販売店の通常商品ページ・注文画面で再確認する。購入、成果リンク追加、公開はこの審査の範囲外。"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "EDITORIAL_DRAFT_ONLY",
+  "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/kanidokoro_10001780.html",
+  "sitePath": "docs/articles/kanidokoro_10001780.html",
+  "itemCode": "kanidokoro:10001780",
+  "baseCommit": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+  "sourceArticleSha256": "1dc20125db5d365d20dafc79f8510f89b9fbe49306d3fcff915bd1708adadfc0",
+  "replacementSha256": "ad98d3dd2f578315ff9904a1d1e3337fe5ff42d0a9d5da0088b503b4e51b201f",
+  "sourceCatalog": {
+    "status": "HISTORICAL_SNAPSHOT",
+    "snapshotDateJst": "2026-10-02",
+    "itemCode": "kanidokoro:10001780",
+    "sourceRef": "https://github.com/yoshimitsu-20251105/rakuten-affiliate/blob/6e181c6db3f8d2bacb3ec605f8a85e718b093100/articles-data.json",
+    "merchantUrl": "https://item.rakuten.co.jp/kanidokoro/428/",
+    "liveSourceCheck": "NOT_PERFORMED",
+    "historicalPrice": {
+      "amountJpy": 12345,
+      "snapshotDateJst": "2026-10-02",
+      "displayed": false,
+      "currentCheckoutVerified": false
+    }
+  },
+  "claims": [
+    {
+      "section": "人数と品目の下限を確かめる",
+      "sourceField": "itemName",
+      "excerpt": "高級おせちを含む56種のおせちのいずれかをお届け",
+      "use": "1種類が届く形式の根拠。56種類を現行数として掲載しない。本文の最低人数・最大箱の見方は編集部の判断手順。"
+    },
+    {
+      "section": "保存と配送",
+      "sourceField": "itemCaption",
+      "excerpt": "保存方法 そのまま冷蔵庫で保存",
+      "use": "冷蔵の保存案内。配送地域と保管方法の最新条件は注文・商品表示で確認。"
+    },
+    {
+      "section": "年の不一致",
+      "sourceField": "itemCaption",
+      "excerpt": "消費期限 2026年1月2日",
+      "use": "見出しの2027年表記と年が異なるため、現行の消費期限は未確認。"
+    },
+    {
+      "section": "配送地域",
+      "sourceField": "itemCaption",
+      "excerpt": "一部離島では宅配の出来ない場合がございます。",
+      "use": "郵便番号を入力して到着枠まで調べる手順の参考。全国の到着を保証しない。"
+    },
+    {
+      "section": "比較の識別",
+      "sourceField": "itemCaption",
+      "excerpt": "商品番号 428",
+      "use": "福袋は428と照合。比較対象は同じ台帳の別SKU kanidokoro:10000048／060。"
+    }
+  ],
+  "unknown": [
+    "現在の販売可否、実価格、課税・送料・支払総額",
+    "届け先別の到着枠と表示条件",
+    "現行の候補一覧、寸法、人数の下限とアレルゲン",
+    "現在有効な決済・キャンセル条件"
+  ],
+  "reviewNotes": [
+    "対象年と消費期限の年が一致しない保存値を採用しない。",
+    "現行の候補一覧、候補ごとの人数・サイズ・原材料は未確認。"
+  ],
+  "consumerAction": "販売条件を販売店の通常商品ページ・注文画面で再確認する。購入、成果リンク追加、公開はこの審査の範囲外。"
+}
