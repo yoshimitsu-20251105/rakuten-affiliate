@@ -1,0 +1,27 @@
+name: Review public Pages HTTP
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/review-public-pages-http.yml'
+      - '.github/scripts/pages-http-probe.py'
+      - '.github/scripts/test-pages-http-probe.py'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.repository_id == '1336245988' && github.repository_owner_id == '317599030' && github.event.pull_request.base.ref == 'master' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Verify the probe with offline fixtures
+        run: python3 .github/scripts/test-pages-http-probe.py
+      - name: Record public HTTPS GET observations
+        run: python3 .github/scripts/pages-http-probe.py
