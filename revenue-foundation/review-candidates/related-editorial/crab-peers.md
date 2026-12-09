@@ -10,4 +10,6 @@
 
 3件とも主張の根拠を固定コミットのカタログ保存値と結び付け、計算・購入判断・未確認事項を別に記録した。現行販売条件と在庫、送料は未検証。古い割引、ランキング、配送の確約を表示しない。候補は同じURLをcanonicalに持つ `noindex,nofollow` の静的プレビュー。既存公開記事・実験・計測に差分がない状態で編集内容を審査する。3件の公開や、既存の甲羅組候補で未知のHard Gateの更新には別途確認が必要。
 
+[関連記事の影響範囲と甲羅組の照合結果](impact-scope.md)
+
 [保存カタログ](https://github.com/yoshimitsu-20251105/rakuten-affiliate/blob/6e181c6db3f8d2bacb3ec605f8a85e718b093100/articles-data.json)
