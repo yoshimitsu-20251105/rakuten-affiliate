@@ -51,6 +51,7 @@ async function main() {
     itemCode: brief.itemCode, merchantUrl: brief.merchantUrl, rankingGenreId: brief.rankingGenreId,
   }) : undefined;
   const result = prepareProductReview({ brief, siteFiles: files, collection, trustedRegister: register,
+    gaMeasurementId: process.env.GA_MEASUREMENT_ID,
     asOf: values["as-of"] ?? new Date().toISOString() });
   const filesToWrite = {
     "review.html": result.preview,

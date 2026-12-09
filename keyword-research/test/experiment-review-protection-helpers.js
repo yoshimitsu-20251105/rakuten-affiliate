@@ -1,4 +1,5 @@
 import { approvedSafetyBlobs, assertApprovedSafetyBlobs } from "./approved-safety-blobs.js";
+import { publicationFoundationTestPins } from "./publication-foundation-test-pins.js";
 import { approvedReports, approvedTests, assertReportOnly, APPROVED_PUBLISHING_STORE_SHA256 } from "./revenue-protection-helpers.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -77,6 +78,10 @@ export function assertHistoricalProtection(repo, { base, modules = {} }) {
   const changed = git(repo, ["diff", "--no-renames", "--name-only", "-z", base, "--"])
     .split("\0").filter((path) => historical.has(path));
   for (const path of changed) {
+    if (publicationFoundationTestPins.has(path)) {
+      assert.equal(sha256(readFileSync(join(repo, path))), publicationFoundationTestPins.get(path), path);
+      continue;
+    }
     if (approvedReports.has(path)) { assertReportOnly(readFileSync(join(repo, path), "utf8")); continue; }
     if (approvedTests.has(path) && path !== GUARD_PATH) continue;
     if (path === "publishing-safety/store.js") {

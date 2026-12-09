@@ -1,4 +1,5 @@
 import { SITE_URL } from "../lib/site-config.js";
+import { addGa4ToProductPage } from "../lib/affiliate-measurement.js";
 import { renderProductReviewHtml } from "../keyword-research/product-review-template.js";
 import { checkProductPublication, isProductAffiliateLink } from "./product-publication-seo.js";
 import { evaluateProductReview } from "./product-review-evidence.js";
@@ -51,7 +52,7 @@ function socialDraft({ name, summary, officialVideo }, targetUrl) {
   }`;
 }
 
-export function prepareProductReview({ brief, asOf, siteFiles, collection, trustedRegister }) {
+export function prepareProductReview({ brief, asOf, siteFiles, collection, trustedRegister, gaMeasurementId }) {
   if (brief?.schemaVersion !== 1 || typeof brief.itemCode !== "string" || !RAKUTEN_CODE.test(brief.itemCode) ||
       !brief.editorial || Array.isArray(brief.editorial) || typeof brief.editorial !== "object") {
     throw new Error("INVALID_PRODUCT_REVIEW_BRIEF");
@@ -75,7 +76,9 @@ export function prepareProductReview({ brief, asOf, siteFiles, collection, trust
   const unchangedOffer = { shop, itemUrl: merchantUrl, quantity: brief.quantity, affiliateUrl };
   const previewOffer = { ...unchangedOffer, itemPrice: price.itemPrice, checkedAt: price.observedAt };
   const preview = renderSingleProduct(editorial, previewOffer);
-  const candidate = publicationArtifact(renderSingleProduct(editorial, unchangedOffer), targetUrl);
+  const publicationHtml = publicationArtifact(renderSingleProduct(editorial, unchangedOffer), targetUrl);
+  const candidate = affiliateUrl && gaMeasurementId
+    ? addGa4ToProductPage(publicationHtml, { gaMeasurementId, targetUrl }) : publicationHtml;
   const { quality, evidenceStatus } = evaluateProductReview({ html: candidate, targetUrl, itemCode, asOf }, { trustedRegister });
   const seo = checkProductPublication({ html: candidate, targetUrl, merchantUrl, siteFiles });
   const blockers = [

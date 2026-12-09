@@ -129,6 +129,7 @@ async function setup(items) {
   const dir = await mkdtemp(join(tmpdir(), "sitemap-lastmod-test-"));
   await cp(join(PROJECT_ROOT, "generate-site.js"), join(dir, "generate-site.js"));
   await cp(join(PROJECT_ROOT, "lib"), join(dir, "lib"), { recursive: true });
+  await writeFile(join(dir, "publication-protection.json"), JSON.stringify({ schemaVersion: 1, pages: [], cards: [] }));
   await writeFile(join(dir, "selected-products.json"), JSON.stringify(items, null, 2), "utf-8");
   await writeFile(join(dir, "articles-data.json"), "[]", "utf-8");
   await mkdir(join(dir, "docs", "rankings"), { recursive: true });
