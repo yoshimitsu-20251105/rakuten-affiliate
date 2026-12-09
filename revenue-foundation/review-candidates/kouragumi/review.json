@@ -10,13 +10,13 @@
     "contentGrams": 600,
     "grossGrams": 800
   },
-  "asOf": "2026-12-09T11:25:48.542Z",
+  "asOf": "2026-12-09T11:54:29.707Z",
   "status": "HOLD",
   "approvedForPublication": false,
   "priorQualityScore": 75,
   "artifacts": {
-    "previewSha256": "a066b0536c1a4569935edc159ae9aee8a2d8d28f7a383337c71cd1a1d8241a00",
-    "releaseCandidateSha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+    "previewSha256": "36f494322b10637f3010a3a61858723203523098b30b307e555b9ab942e99a59",
+    "releaseCandidateSha256": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
   },
   "link": {
     "declaredPcDestination": "https://item.rakuten.co.jp/kouragumi/100005/",
@@ -28,6 +28,29 @@
       "originHttp": null,
       "sameProductPcLanding": "UNKNOWN",
       "sameProductMobileLanding": "UNKNOWN"
+    },
+    "administratorObservation": {
+      "observedOnJst": "2026-12-09",
+      "observedAtJst": null,
+      "source": "管理者が正式広告リンクをPCで開き、商品詳細画面をChatGPTがスクリーンショット確認したとの報告",
+      "pcDetailPageRendered": true,
+      "advertisedItemNumber": "100005",
+      "displayedItemNumber": "100005a-1",
+      "displayedContentGrams": 600,
+      "displayedGrossGrams": 800,
+      "productSpecificationMatched": true,
+      "finalLandingUrl": null,
+      "merchantConfirmedSkuRelationship": "UNKNOWN",
+      "sameDisplayedSkuOnMobile": "UNKNOWN"
+    },
+    "catalogIdentifierCheck": {
+      "catalogItemCode": "kouragumi:10000367",
+      "catalogDeclaredItemNumber": "100005",
+      "priorStoreScreenDisplayNumber": "100005a-1",
+      "priorStoreScreenDateJst": "2026-12-06",
+      "recordedProduct": "銀箱1箱、内容量600g、総重量800g",
+      "priorSourceRef": "https://item.rakuten.co.jp/kouragumi/100005/ | https://kouragumi.com/c/all_item/kani/100005",
+      "status": "SAME_LISTING_AND_SPECIFICATION_OBSERVED_FORMAL_VARIANT_MAPPING_UNKNOWN"
     }
   },
   "media": {
@@ -66,6 +89,26 @@
         "couponPerContentKgJpy": 6000
       }
     },
+    "historicalAdministratorProductDetail": {
+      "observedOnJst": "2026-12-09",
+      "observedAtJst": null,
+      "surface": "PC商品詳細の表示。注文確定時の価格・送料・適用可否は未取得。",
+      "singleBoxDisplayedPriceJpy": 5400,
+      "singleBoxDisplayedShipping": "送料無料表示",
+      "threeBoxCoupon": {
+        "requiredQuantity": 3,
+        "displayedDiscountJpy": 5400,
+        "displayedPriceAfterCouponJpy": 10800,
+        "deliveryDestinationCountMaximum": 1,
+        "multipleDeliveryDestinationsEligible": false,
+        "displayedEnd": null
+      },
+      "pointsPromotion": {
+        "displayedEndLocalMinute": "2026-12-09T23:59+09:00",
+        "deadlineMeaningWithinMinute": "UNKNOWN",
+        "appliedToCurrentOrder": "UNKNOWN"
+      }
+    },
     "currentPrice": {
       "status": "UNKNOWN",
       "yen": null,
@@ -100,7 +143,7 @@
     }
   },
   "mobileLab": {
-    "sha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "sha256": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3",
     "target": "releaseCandidate",
     "device": "MOBILE_EMULATION",
     "browser": "Chromium",
@@ -117,10 +160,10 @@
       {
         "width": 320,
         "height": 640,
-        "lcpMs": 492,
+        "lcpMs": 704,
         "cls": 0,
-        "inpMs": 56,
-        "recordedInteractions": 4,
+        "inpMs": 48,
+        "recordedInteractions": 3,
         "initialCtaBottomCssPx": 788,
         "touchAccordion": "PASS",
         "sponsoredTapDispatchedAndBlocked": "PASS",
@@ -129,9 +172,9 @@
       {
         "width": 360,
         "height": 780,
-        "lcpMs": 516,
+        "lcpMs": 408,
         "cls": 0,
-        "inpMs": 64,
+        "inpMs": 56,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 736,
         "touchAccordion": "PASS",
@@ -141,9 +184,9 @@
       {
         "width": 390,
         "height": 844,
-        "lcpMs": 408,
+        "lcpMs": 440,
         "cls": 0,
-        "inpMs": 72,
+        "inpMs": 56,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 710,
         "touchAccordion": "PASS",
@@ -153,9 +196,9 @@
       {
         "width": 768,
         "height": 1024,
-        "lcpMs": 516,
+        "lcpMs": 496,
         "cls": 0,
-        "inpMs": 48,
+        "inpMs": 40,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 556,
         "touchAccordion": "PASS",
@@ -166,37 +209,37 @@
   },
   "duplicateScreen": {
     "sourceRevision": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
-    "candidateSha256": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "candidateSha256": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3",
     "comparedPages": 435,
     "sameSkuPage": "articles/kouragumi_10000367.html",
     "sameSkuOtherPages": 0,
     "sameUrlCurrentArticleSimilarity": {
-      "bodySimilarity": 0.055396370582617004,
-      "editorialSimilarity": 0.0078125
+      "bodySimilarity": 0.05335786568537258,
+      "editorialSimilarity": 0.007416563658838072
     },
     "alternatePathCount": 434,
-    "maxOtherBodySimilarity": 0.058646616541353384,
-    "maxOtherEditorialSimilarity": 0.049217002237136466,
+    "maxOtherBodySimilarity": 0.0577063550036523,
+    "maxOtherEditorialSimilarity": 0.048884165781083955,
     "nearestOtherPages": [
       {
         "path": "rankings/domestic-additive-free-dog-treats.html",
         "title": "国産・無添加の犬用おやつを比較|選び方と楽天で買える商品",
-        "bodySimilarity": 0.058646616541353384,
-        "editorialSimilarity": 0.049217002237136466,
+        "bodySimilarity": 0.0577063550036523,
+        "editorialSimilarity": 0.047058823529411764,
         "merchantLink": false
       },
       {
         "path": "rankings/senior-dog-pork.html",
         "title": "シニア犬も食べられる豚肉ドッグフードおすすめ比較",
-        "bodySimilarity": 0.054838709677419356,
-        "editorialSimilarity": 0.04645760743321719,
+        "bodySimilarity": 0.05394839718530102,
+        "editorialSimilarity": 0.04434589800443459,
         "merchantLink": false
       },
       {
         "path": "rankings/grain-free-cat-food.html",
         "title": "猫用グレインフリーキャットフードおすすめランキング比較",
-        "bodySimilarity": 0.05441055234954658,
-        "editorialSimilarity": 0.04645760743321719,
+        "bodySimilarity": 0.05351437699680511,
+        "editorialSimilarity": 0.04434589800443459,
         "merchantLink": false
       }
     ],
@@ -204,7 +247,7 @@
     "qualitativeDoorwayAndThinReview": "PENDING"
   },
   "quality": {
-    "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9",
+    "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3",
     "score": 85,
     "threshold": 80,
     "status": "UNKNOWN",
@@ -312,7 +355,7 @@
           "comparedProducts": 2,
           "comparisonCriteria": 2
         },
-        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+        "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
       },
       {
         "id": "dec08-public-search-intent-kouragumi",
@@ -327,7 +370,7 @@
           "intent": "TRANSACTIONAL",
           "pageQuote": "甲羅組カット生ずわい蟹の内容量とボイルタラバ蟹との違いを比較し、配送先で確認したい条件をまとめました。"
         },
-        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+        "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
       },
       {
         "id": "dec08-supported-kouragumi-evidence",
@@ -349,7 +392,7 @@
             "crab-thaw"
           ]
         },
-        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+        "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
       },
       {
         "id": "dec08-supported-kouragumi-originalAnalysis",
@@ -374,22 +417,22 @@
             "grossDifferencePercent": 25
           }
         },
-        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+        "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
       },
       {
         "id": "dec09-kouragumi-chromium-touch-lab",
         "sourceRef": "同一候補HTMLをChromiumのモバイルタッチ環境で計測。外部通信は遮断。review.json mobileLab",
-        "observedAt": "2026-12-09T11:25:48.542Z",
+        "observedAt": "2026-12-09T11:54:29.707Z",
         "evidenceType": "FACT",
         "isSynthetic": false,
         "appliesTo": "performance",
         "observation": {
           "device": "MOBILE",
-          "lcpMs": 516,
-          "inpMs": 72,
+          "lcpMs": 704,
+          "inpMs": 56,
           "cls": 0
         },
-        "targetHash": "70f23f7e0043df2f3cd1df8749145a34e0c90721fd4687aa1822070ab0e600a9"
+        "targetHash": "59fe012f2f1fe1f1d88297f2bcf02d6b48a372b161fea7b7327ac0acfe3a12b3"
       }
     ]
   },
@@ -409,7 +452,8 @@
     "scope": "Release candidate against public source snapshot. No direct deployed-page verification."
   },
   "blockingReasons": [
-    "PC_AND_MOBILE_LANDING_UNCONFIRMED",
+    "PC_FINAL_URL_AND_FORMAL_SKU_MAPPING_UNCONFIRMED",
+    "MOBILE_LANDING_UNCONFIRMED",
     "INDEPENDENT_SCALED_CONTENT_REVIEW_REQUIRED",
     "UNVERIFIED_IMAGE_RIGHTS_AND_CURRENT_CONTENT"
   ]
