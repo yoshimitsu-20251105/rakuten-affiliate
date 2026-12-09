@@ -25,10 +25,31 @@ assert(!isProductAffiliateLink(report.offer.affiliateUrl, "https://item.rakuten.
 assert.equal(new URL(report.image.suppliedUrl).searchParams.get("item_id"), report.item.rakutenInternalItemId);
 assert(!report.image.displayed && !report.image.storedCopy);
 assert.doesNotMatch(candidate, /<img\b|<iframe\b|<script\b|早割|送料無料|クーポン|最大10万|15,?200|14,?600|20,?000|1175|1,155|4\.09/u);
-for (const promotion of ["earlyBird", "points", "coupon", "suppliedDisplayOnly"]) {
+for (const promotion of ["earlyBird", "rakutenEarlyBird", "points", "coupon", "suppliedDisplayOnly"]) {
   assert(!report.promotions[promotion].displayed);
 }
-assert.equal(report.offer.desktopLive, "UNKNOWN");
+assert.equal(report.offer.desktopLive, "MATCH_CONFIRMED_BY_ADMIN_REPORT");
+const admin = report.offer.adminPcEvidence;
+assert.equal(admin.observedDateJst, "2026-12-09");
+assert.equal(admin.observedAt, null);
+assert.equal(admin.targetHash, report.artifacts.releaseCandidateSha256);
+assert.equal(admin.finalListingNumber, report.item.listingNumber);
+assert.equal(admin.smartphoneLanding, "UNKNOWN");
+assert.equal(admin.currentCheckoutTotal, "UNKNOWN");
+assert.equal(admin.codexOwnLiveVerification, "NOT_OBSERVED");
+assert(admin.openedOfficialAffiliateLink && admin.productDetailsDisplayed && !admin.consumerFixedPrice);
+assert.deepEqual(admin.priceOptions.specificDates.map(({ dateJst }) => dateJst),
+  ["2026-12-29", "2026-12-30", "2026-12-31"]);
+for (const option of admin.priceOptions.specificDates) {
+  assert.equal(option.priceJpy - admin.priceOptions.noDateSelected.priceJpy, admin.priceOptions.spreadJpy);
+  assert.equal(100 * admin.priceOptions.spreadJpy / option.priceJpy, admin.priceOptions.percentDifference.value);
+}
+assert.equal(admin.priceOptions.percentDifference.basis, "SPECIFIED_DATE_PRICE");
+assert.equal(admin.shippingDisplay, "FREE");
+assert.equal(report.promotions.rakutenEarlyBird.reportedEndDateJst, admin.retailEarlyBirdEndDateJst);
+assert.match(candidate, /届け日を指定しない注文と、日付を選ぶ注文では価格条件が異なる/u);
+assert.match(candidate, /銀行振込・コンビニ・郵便局/u);
+assert.match(candidate, /カードの承認エラー時は注文が取り消されます/u);
 assert.equal(report.offer.mobileLive, "UNKNOWN");
 assert.equal(report.status, "HOLD");
 assert(!report.approvedForPublication);
@@ -41,7 +62,8 @@ const quality = evaluateQuality({
 }, { verifiedEvidence: report.quality.evidence });
 assert.deepEqual(quality, report.quality);
 assert.equal(quality.threshold, 80);
-assert.equal(quality.score, 83);
+assert.equal(quality.score, 85);
+assert.equal(quality.dimensions.ctaFit.points, null);
 assert.equal(quality.status, "UNKNOWN");
 assert.deepEqual(quality.hardGates, {
   affiliateCompliance: "PASS", fakeExperience: "PASS", scaledContentRisk: "UNKNOWN", requiredEvidence: "PASS",

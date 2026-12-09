@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-09T11:24:08.699Z",
+  "asOf": "2026-12-09T11:53:46.373Z",
   "status": "HOLD",
   "approvedForPublication": false,
   "item": {
@@ -17,8 +17,8 @@
     "servings": "3–4"
   },
   "artifacts": {
-    "previewSha256": "3ea929637ced8bbe0fc0fb3a3012fd3367a3c96de6bfc140324a03c5a8aeb3e0",
-    "releaseCandidateSha256": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+    "previewSha256": "835bed6e942dc2d78e8acb0586ca16472a4875616ed501cc33d064fee13bb5e4",
+    "releaseCandidateSha256": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
   },
   "offer": {
     "affiliateUrl": "https://hb.afl.rakuten.co.jp/ichiba/5aa11ad9.37109f8b.5aa11ada.51aeabc6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanidokoro%2F060%2F&link_type=picttext&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0dGV4dCIsInNpemUiOiIyNDB4MjQwIiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjEsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
@@ -27,14 +27,70 @@
     "declaredPcDestination": "https://item.rakuten.co.jp/kanidokoro/060/",
     "declaredMobileDestination": null,
     "directSyntax": "PASS",
-    "desktopLive": "UNKNOWN",
+    "desktopLive": "MATCH_CONFIRMED_BY_ADMIN_REPORT",
     "mobileLive": "UNKNOWN",
     "transport": "PROXY_CONNECT_HTTP_403_ORIGIN_UNOBSERVED",
     "merchantPrice": "UNKNOWN",
     "merchantShipping": "UNKNOWN",
     "merchantAvailability": "UNKNOWN",
     "merchantDeliveryDate": "UNKNOWN",
-    "effectiveRate": "UNKNOWN"
+    "effectiveRate": "UNKNOWN",
+    "adminPcEvidence": {
+      "source": "管理者のPC操作をスクリーンショットでChatGPTが確認したとの2026年12月9日のユーザー報告",
+      "observedDateJst": "2026-12-09",
+      "observedAt": null,
+      "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e",
+      "openedOfficialAffiliateLink": true,
+      "productDetailsDisplayed": true,
+      "finalListingNumber": "060",
+      "priceOptions": {
+        "noDateSelected": {
+          "priceJpy": 15200,
+          "offeredDeliveryRangeJst": {
+            "from": "2026-12-29",
+            "through": "2026-12-31"
+          }
+        },
+        "specificDates": [
+          {
+            "dateJst": "2026-12-29",
+            "priceJpy": 20000
+          },
+          {
+            "dateJst": "2026-12-30",
+            "priceJpy": 20000
+          },
+          {
+            "dateJst": "2026-12-31",
+            "priceJpy": 20000
+          }
+        ],
+        "spreadJpy": 4800,
+        "percentDifference": {
+          "value": 24,
+          "basis": "SPECIFIED_DATE_PRICE"
+        }
+      },
+      "shippingDisplay": "FREE",
+      "retailEarlyBirdEndDateJst": "2026-12-10",
+      "retailEarlyBirdEndTimeJst": null,
+      "paymentRestrictions": {
+        "reason": "年末出荷体制",
+        "unavailableMethods": [
+          "銀行振込",
+          "コンビニ",
+          "郵便局等"
+        ],
+        "cancellationReasons": [
+          "対象外の支払方法",
+          "クレジットカード承認エラー"
+        ]
+      },
+      "consumerFixedPrice": false,
+      "currentCheckoutTotal": "UNKNOWN",
+      "smartphoneLanding": "UNKNOWN",
+      "codexOwnLiveVerification": "NOT_OBSERVED"
+    }
   },
   "image": {
     "suppliedUrl": "https://hbb.afl.rakuten.co.jp/hgb/5aa11ad9.37109f8b.5aa11ada.51aeabc6/?me_id=1279181&item_id=10000048&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fkanidokoro%2Fcabinet%2F060%2F060_r-26thum_1210.jpg%3F_ex%3D240x240&s=240x240&t=picttext",
@@ -83,14 +139,22 @@
       "appliesToCheckout": "UNKNOWN",
       "displayed": false
     },
-    "expiryPolicy": "固定価格・期間限定特典は表示しない。配布画像内の文言も公開前に検査。条件未確認時は販売ページに案内する。"
+    "expiryPolicy": "固定価格・期間限定特典は表示しない。配布画像内の文言も公開前に検査。条件未確認時は販売ページに案内する。",
+    "rakutenEarlyBird": {
+      "observedDateJst": "2026-12-09",
+      "reportedEndDateJst": "2026-12-10",
+      "endTimeJst": "UNKNOWN",
+      "confirmationSource": "offer.adminPcEvidence",
+      "displayed": false
+    }
   },
   "duplicateScreen": {
     "comparedOtherPages": 434,
-    "maxMainSimilarity": 0.05175,
-    "maxEditorialSimilarity": 0.042463,
+    "maxMainSimilarity": 0.0517774343122102,
+    "maxEditorialSimilarity": 0.04420432220039293,
     "existingProductArticleCount": 1,
-    "scope": "Only scope for near duplicates and exact same-item slot. Doorway/thin risk remains unverified."
+    "scope": "Only scope for near duplicates and exact same-item slot. Doorway/thin risk remains unverified.",
+    "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
   },
   "inboundCard": {
     "target": "docs/index.html",
@@ -176,7 +240,7 @@
     ]
   },
   "mobileLab": {
-    "sha256": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d",
+    "sha256": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e",
     "target": "releaseCandidate",
     "device": "MOBILE_EMULATION",
     "browser": "Chromium",
@@ -186,17 +250,17 @@
       "downloadBytesPerSecond": 200000,
       "uploadBytesPerSecond": 95000
     },
-    "observedInteractions": "Native delivery and allergy details toggle. Only Event Timing samples at or above 16 ms.",
+    "observedInteractions": "Native delivery, payment, and allergy details toggle. Only Event Timing samples at or above 16 ms.",
     "externalNavigation": "BLOCKED_BY_TEST",
     "productionFieldMetrics": "UNKNOWN",
     "rows": [
       {
         "width": 360,
         "height": 780,
-        "lcpMs": 584,
+        "lcpMs": 588,
         "cls": 0,
-        "inpMs": 64,
-        "recordedInteractions": 3,
+        "inpMs": 56,
+        "recordedInteractions": 4,
         "initialCtaBottomCssPx": 933,
         "touchAccordion": "PASS",
         "sponsoredTapDispatchedAndBlocked": "PASS",
@@ -205,10 +269,10 @@
       {
         "width": 375,
         "height": 667,
-        "lcpMs": 388,
+        "lcpMs": 532,
         "cls": 0,
-        "inpMs": 88,
-        "recordedInteractions": 3,
+        "inpMs": 48,
+        "recordedInteractions": 4,
         "initialCtaBottomCssPx": 907,
         "touchAccordion": "PASS",
         "sponsoredTapDispatchedAndBlocked": "PASS",
@@ -217,10 +281,10 @@
       {
         "width": 390,
         "height": 844,
-        "lcpMs": 500,
+        "lcpMs": 420,
         "cls": 0,
-        "inpMs": 40,
-        "recordedInteractions": 4,
+        "inpMs": 64,
+        "recordedInteractions": 3,
         "initialCtaBottomCssPx": 878,
         "touchAccordion": "PASS",
         "sponsoredTapDispatchedAndBlocked": "PASS",
@@ -229,9 +293,9 @@
       {
         "width": 768,
         "height": 1024,
-        "lcpMs": 620,
+        "lcpMs": 468,
         "cls": 0,
-        "inpMs": 216,
+        "inpMs": 64,
         "recordedInteractions": 4,
         "initialCtaBottomCssPx": 697,
         "touchAccordion": "PASS",
@@ -242,8 +306,8 @@
   },
   "evidenceStatus": "MATCHED",
   "quality": {
-    "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d",
-    "score": 83,
+    "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e",
+    "score": 85,
     "threshold": 80,
     "status": "UNKNOWN",
     "hardGates": {
@@ -310,11 +374,11 @@
         "evidenceRefs": []
       },
       "performance": {
-        "points": 3,
+        "points": 5,
         "maxPoints": 5,
         "status": "ASSESSED",
         "evidenceRefs": [
-          "dec09-takumi-chromium-mobile-lab"
+          "dec09-takumi-chromium-mobile-lab-pc-evidence-update"
         ]
       },
       "ctaFit": {
@@ -350,7 +414,7 @@
           "comparedProducts": 2,
           "comparisonCriteria": 2
         },
-        "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+        "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
       },
       {
         "id": "dec08-public-search-intent-takumi",
@@ -365,7 +429,7 @@
           "intent": "COMMERCIAL",
           "pageQuote": "3〜4人前のおせち「匠」の品目、現行価格と受取日の確認方法、種類を選べない福袋との違いをまとめました。"
         },
-        "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+        "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
       },
       {
         "id": "dec08-supported-takumi-with-hanakago",
@@ -387,7 +451,7 @@
             "takumi-calendar-method"
           ]
         },
-        "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+        "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
       },
       {
         "id": "dec08-takumi-independent-cold-chain-timetable",
@@ -402,22 +466,22 @@
           "independentInputs": 2,
           "reproducible": true
         },
-        "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+        "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e"
       },
       {
-        "id": "dec09-takumi-chromium-mobile-lab",
-        "sourceRef": "Local Chromium touch emulation, event timing and tested bytes in mobileLab",
-        "observedAt": "2026-12-09T11:24:08.699Z",
+        "id": "dec09-takumi-chromium-mobile-lab-pc-evidence-update",
+        "sourceRef": "Updated release candidate bytes, local Chromium touch emulation and event timing in mobileLab",
         "evidenceType": "FACT",
         "isSynthetic": false,
+        "targetHash": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e",
+        "observedAt": "2026-12-09T11:53:46.373Z",
         "appliesTo": "performance",
         "observation": {
           "device": "MOBILE",
-          "lcpMs": 620,
-          "inpMs": 216,
+          "lcpMs": 588,
+          "inpMs": 64,
           "cls": 0
-        },
-        "targetHash": "d9565813a6838de510bf10cd59743132914eb100c0d4139b2fcfe64cf8fa756d"
+        }
       }
     ]
   },
