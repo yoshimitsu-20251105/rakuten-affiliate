@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "path": "rankings/petfood-sougou.html",
+      "sha256": "cc45ae4242c317e1895f6edc923161332115cb2de4daba48bf80e3111e7a7acf"
+    },
+    {
+      "path": "rankings/senior-cat-food.html",
+      "sha256": "ea2ab4e8a27455128dc1b12779d3ae33a26d2432e8a967f41e791a2d6bf95917"
+    }
+  ],
+  "cards": []
+}

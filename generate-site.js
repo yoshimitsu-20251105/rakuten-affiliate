@@ -2,11 +2,14 @@
 // 実行のたびに articles-data.json に商品を蓄積し、サイト全体を再生成する。
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { scoreItem } from "./lib/quality-score.js";
 import { SITE_URL } from "./lib/site-config.js";
 import { loadSearchTrialConfig } from "./lib/search-trial-config.js";
 import { contentHash, resolveLastmods, loadLastmodManifest, loadLegacySitemapPaths } from "./lib/sitemap-lastmod.js";
 import { toJstIsoDate, snapshotNoticeHtml } from "./lib/snapshot-date.js";
+import { loadPublicationProtection, retainProtectedCards } from "./lib/publication-protection.js";
+import { renderGa4PageTags } from "./lib/affiliate-measurement.js";
 
 const SITE_TITLE = "楽天トレンドセレクト";
 const ARTICLES_DATA_FILE = new URL("./articles-data.json", import.meta.url);
@@ -14,7 +17,8 @@ const SITEMAP_LASTMOD_FILE = new URL("./sitemap-lastmod.json", import.meta.url);
 const DOCS_DIR = new URL("./docs/", import.meta.url);
 const ARTICLES_DIR = new URL("./docs/articles/", import.meta.url);
 const RANKING_DIR = new URL("./docs/rankings/", import.meta.url);
-const DOCS_DIR_PATH = DOCS_DIR.pathname.replace(/^\/([A-Za-z]):/, "$1:");
+const DOCS_DIR_PATH = fileURLToPath(DOCS_DIR);
+const PUBLICATION_PROTECTION_FILE = new URL("./publication-protection.json", import.meta.url);
 // 【2026-09-10 検索公開試験対応】Phase 3B(人間承認済み)ページのうち、検索公開試験の
 // 対象として明示的に承認されたものの一覧(手動管理、docs/配下ではなくリポジトリに
 // コミットされるファイル)。keyword-research/output/ はgitignore対象のため、
@@ -23,7 +27,7 @@ const DOCS_DIR_PATH = DOCS_DIR.pathname.replace(/^\/([A-Za-z]):/, "$1:");
 // サイト生成を継続する。それ以外の不正(JSON構文エラー・必須項目欠落・slug重複・
 // 参照先HTML不在・日付形式不正等)は lib/search-trial-config.js が例外を投げ、
 // main()側でdocs/への書き込みを一切行わずに非ゼロ終了する。
-const SEARCH_TRIAL_CONFIG_PATH = new URL("./keyword-research/search-trial-pages.json", import.meta.url).pathname.replace(/^\/([A-Za-z]):/, "$1:");
+const SEARCH_TRIAL_CONFIG_PATH = fileURLToPath(new URL("./keyword-research/search-trial-pages.json", import.meta.url));
 const NOW = new Date();
 const TODAY_ISO = NOW.toISOString().slice(0, 10);
 // 新規商品のsnapshotDate(商品データの取得日)。実行環境がUTCでも日本時間の日付にする。
@@ -169,7 +173,7 @@ function imageUrls(item, size, count) {
   return list.slice(0, count).map((i) => imageUrl(i.imageUrl, size));
 }
 
-function pageShell({ title, body, description, canonicalPath, structuredData, isTop = false, image }) {
+function pageShell({ title, body, description, canonicalPath, structuredData, isTop = false, image, affiliateClick = false }) {
   const prefix = isTop ? "" : "../";
   const canonical = `${SITE_URL}/${canonicalPath}`;
   const descTag = description
@@ -188,10 +192,7 @@ function pageShell({ title, body, description, canonicalPath, structuredData, is
   const jsonLd = structuredData
     ? `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`
     : "";
-  const gaTag = GA_MEASUREMENT_ID
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');</script>`
-    : "";
+  const gaTag = renderGa4PageTags(GA_MEASUREMENT_ID, { affiliateClick });
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -314,6 +315,7 @@ ${relatedBlock}
     description,
     canonicalPath: `articles/${fileName}`,
     image: imgs[0],
+    affiliateClick: true,
   });
 }
 
@@ -697,32 +699,48 @@ async function main() {
     }
   }
 
+  const rankingGroups = buildRankingGroups(articles);
+  const rankingSlugByKeyword = new Map(rankingGroups.map((g) => [g.title, g.slug]));
+  const protection = await loadPublicationProtection(PUBLICATION_PROTECTION_FILE, DOCS_DIR_PATH);
+  const urls = sitemapUrls(articles, rankingGroups, searchTrialPages);
+  for (const path of protection.pages.keys()) {
+    if (urls.filter((url) => url === `${SITE_URL}/${path}`).length !== 1) {
+      throw new Error(`PUBLICATION_PROTECTION_SITEMAP: ${path}`);
+    }
+  }
+  for (const { path, searchIndexEnabled } of searchTrialPages) {
+    const protectedHtml = protection.pages.get(path);
+    if (protectedHtml !== undefined && protectedHtml.includes(ROBOTS_NOINDEX_META) === searchIndexEnabled) {
+      throw new Error(`PUBLICATION_PROTECTION_ROBOTS: ${path}`);
+    }
+  }
+  const home = retainProtectedCards(indexPage(articles, rankingGroups), protection.cards);
+
   await mkdir(ARTICLES_DIR, { recursive: true });
   await mkdir(RANKING_DIR, { recursive: true });
 
-  const rankingGroups = buildRankingGroups(articles);
-  const rankingSlugByKeyword = new Map(rankingGroups.map((g) => [g.title, g.slug]));
-
   for (const item of articles) {
     const fileName = item.itemCode.replace(/[^a-zA-Z0-9_-]/g, "_") + ".html";
+    if (protection.pages.has(`articles/${fileName}`)) continue;
     await writeFile(new URL(fileName, ARTICLES_DIR), articlePage(item, articles, rankingSlugByKeyword));
   }
 
   for (const g of rankingGroups) {
+    if (protection.pages.has(`rankings/${g.slug}.html`)) continue;
     await writeFile(new URL(g.slug + ".html", RANKING_DIR), rankingPage(g.title, g.slug, g.items));
   }
 
-  if (rankingGroups.length) {
+  if (rankingGroups.length && !protection.pages.has("rankings/all.html")) {
     await writeFile(new URL("all.html", RANKING_DIR), hubPage(rankingGroups, searchTrialPages.filter((p) => p.internalLinkEnabled)));
   }
 
-  await writeFile(new URL("index.html", DOCS_DIR), indexPage(articles, rankingGroups));
+  await writeFile(new URL("index.html", DOCS_DIR), home);
   await writeFile(new URL("robots.txt", DOCS_DIR), robotsTxt());
   await writeFile(ARTICLES_DATA_FILE, JSON.stringify(articles, null, 2));
-  await enforceSearchTrialRobotsMeta(searchTrialPages, DOCS_DIR_PATH);
+  await enforceSearchTrialRobotsMeta(searchTrialPages.filter((page) => !protection.pages.has(page.path)), DOCS_DIR_PATH);
+  await loadPublicationProtection(PUBLICATION_PROTECTION_FILE, DOCS_DIR_PATH);
 
   // sitemapはページ本体の書き込み(robots meta同期を含む)が全て終わってから、実際のHTMLを基に作る。
-  const urls = sitemapUrls(articles, rankingGroups, searchTrialPages);
   const hashedPages = [];
   for (const u of urls) {
     const path = u.slice(SITE_URL.length + 1);

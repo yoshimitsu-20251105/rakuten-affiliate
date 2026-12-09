@@ -93,6 +93,20 @@ test("approved hash-bound observations reach 80 while modified bytes or broken s
   assert.equal(run({ brief: withLink, trustedRegister: independent, siteFiles: { ...siteFiles, "sitemap.xml": "<urlset/>" } }).report.status, "HOLD");
 });
 
+test("configured GA4 is added only to the reviewable release bytes and needs a matching approval hash", () => {
+  const withLink = { ...brief, affiliateUrl };
+  const untracked = run({ brief: withLink });
+  const withMeasurement = run({ brief: withLink, gaMeasurementId: "G-FIXTURE123",
+    trustedRegister: register(untracked.report.quality.targetHash) });
+  assert.match(withMeasurement.candidate, /affiliate_click/);
+  assert.match(withMeasurement.candidate, /googletagmanager\.com\/gtag\/js\?id=G-FIXTURE123/);
+  assert.doesNotMatch(withMeasurement.preview + withMeasurement.social, /affiliate_click|G-FIXTURE123/);
+  assert.notEqual(withMeasurement.report.quality.targetHash, untracked.report.quality.targetHash);
+  assert.equal(withMeasurement.report.evidenceStatus, "SCOPE_MISMATCH");
+  assert.equal(withMeasurement.report.status, "HOLD");
+  assert.doesNotMatch(run({ gaMeasurementId: "G-FIXTURE123" }).candidate, /affiliate_click|G-FIXTURE123/);
+});
+
 test("the real template's comparison after a nested offer card can supply verified evidence", () => {
   const quote = "カット済みの生とボイル済みを、加工方法と内容量の表示で比べます。";
   const withComparison = { ...brief, editorial: { ...brief.editorial, comparisons: [quote] } };

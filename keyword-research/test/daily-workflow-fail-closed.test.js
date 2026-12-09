@@ -1,4 +1,5 @@
 import { APPROVED_PUBLISHING_STORE_SHA256, approvedReports, approvedTests, assertReportOnly, fixtureRepository } from "./revenue-protection-helpers.js";
+import { approvedSafetyBlobs, assertApprovedSafetyBlobs } from "./approved-safety-blobs.js";
 import { POLICY as publishingPolicy } from "../../publishing-safety/model.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -105,6 +106,9 @@ test("Safety and daily audit retain the shared closure-aware guard functions", (
 });
 
 test("Baseline assets retain their Git blobs outside the approved audit, report and test changes", async () => {
+  assertApprovedSafetyBlobs(repo);
+  const publicationPins = await readFile(new URL("./publication-foundation-test-pins.js", import.meta.url));
+  assert.equal(sha256(publicationPins), "318cc662d31f33796975fe81a37667e79635f4195e735bd1add8ccdc7a189ba2", "Unapproved publication foundation test pins");
   const entries = execFileSync("git", ["ls-tree", "-rz", BASE_COMMIT], { cwd: repo }).toString().split("\0").filter(Boolean);
   const baselinePaths = [];
   for (const entry of entries) {
@@ -117,6 +121,7 @@ test("Baseline assets retain their Git blobs outside the approved audit, report 
     else if (path === "publishing-safety/store.js") assert.equal(sha256(bytes), APPROVED_PUBLISHING_STORE_SHA256);
     else if (path === PETFOOD_LINK_PATH) assert(isApprovedPetfoodLink(path, git("show", `${BASE_COMMIT}:${path}`), bytes), path);
     else if (approvedReports.has(path)) assertReportOnly(bytes.toString());
+    else if (approvedSafetyBlobs.has(path)) continue;
     else if (!approvedTests.has(path)) assert.equal(createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"), expected, path);
   }
   const wifPath = ".github/workflows/verify-google-measurement-wif.yml";
