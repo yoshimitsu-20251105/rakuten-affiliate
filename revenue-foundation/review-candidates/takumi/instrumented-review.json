@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-09T12:54:07.740Z",
+  "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/kanidokoro_10000048.html",
+  "status": "HOLD",
+  "approvedForPublication": false,
+  "artifact": {
+    "file": "approval-candidate.txt",
+    "sha256": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e",
+    "immutableBodyMatches": true,
+    "originalSha256": "75ebf18f0b9fef5a9d1b95eef0821a376d823e69f48c78986257a430b7c8920e",
+    "originalCommit": "7de8272838adb628b07ae6475a171167001cb374",
+    "foundationCommit": "1e6b021f6fc11abd5176db28dcbc346a415bb2d0",
+    "releaseDependencyMerged": false
+  },
+  "rebind": {
+    "method": "The entire editorial body and the issued merchant link matched the original byte for byte. Each inherited page quote was found in both copies and its archived source was independently cross-checked. Source observation dates were carried over unchanged.",
+    "originalHistoricalScore": 85,
+    "carriedEvidenceIds": [
+      "dec08-primary-spec-comparison-takumi",
+      "dec08-public-search-intent-takumi",
+      "dec08-supported-takumi-with-hanakago",
+      "dec08-takumi-independent-cold-chain-timetable"
+    ],
+    "performance": "New measurements on the exact instrumented bytes. The GA4 loader was blocked and the events counted locally only.",
+    "merchantDesktop": "Existing administrator observation, no repeat request.",
+    "merchantSmartphone": "UNKNOWN"
+  },
+  "comparativeScope": {
+    "corpus": "Existing published pages reviewed against their archived same-SKU catalog data",
+    "base": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "sourceTraceSha256": "26399ab0682da07016c592152078d8d3925921df1ea4d4a0039a3c097c01e4ee",
+    "findings": {
+      "comparedPages": 2,
+      "maxSimilarity": 0.03700277520814061,
+      "doorwayPages": 0,
+      "thinPages": 2
+    },
+    "proposedEditsAffectCurrentCorpus": false
+  },
+  "quality": {
+    "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e",
+    "score": 85,
+    "threshold": 80,
+    "status": "FAIL",
+    "hardGates": {
+      "affiliateCompliance": "PASS",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "FAIL",
+      "requiredEvidence": "PASS"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-public-search-intent-takumi"
+        ]
+      },
+      "originalAnalysis": {
+        "points": 20,
+        "maxPoints": 20,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-takumi-independent-cold-chain-timetable"
+        ]
+      },
+      "comparisonSpecificity": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-primary-spec-comparison-takumi"
+        ]
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": 10,
+        "maxPoints": 10,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec08-supported-takumi-with-hanakago"
+        ]
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dec09-takumi-instrumented-mobile-lab"
+        ]
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "scaledContentRisk: FAIL"
+    ],
+    "warnings": [
+      "freshness: UNKNOWN",
+      "ctaFit: UNKNOWN"
+    ],
+    "evidence": [
+      {
+        "id": "dec08-primary-spec-comparison-takumi",
+        "sourceRef": "/workspace/shared/rakuten-revenue/yearend-dec08-public-market-evidence.md | /workspace/shared/rakuten-revenue/yearend-dec7-comparison.md | https://item.rakuten.co.jp/kanidokoro/060/ | https://item.rakuten.co.jp/kanidokoro/428/",
+        "observedAt": "2026-12-07T14:55:24+00:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "comparisonSpecificity",
+        "observation": {
+          "pageQuote": "「匠」は50品目と約3〜4人前という目安を事前に確認できます。福袋は候補の中から1種が届き、品目や正確な分量を指定できません。人数と食べたい品目を決めて選ぶときは、内容固定の品目表を確認してください。",
+          "comparedProducts": 2,
+          "comparisonCriteria": 2
+        },
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e"
+      },
+      {
+        "id": "dec08-public-search-intent-takumi",
+        "sourceRef": "/workspace/shared/rakuten-revenue/yearend-dec08-public-market-evidence.md",
+        "observedAt": "2026-12-08T19:34:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "searchIntentFit",
+        "observation": {
+          "query": "岩元監修 おせち 匠 2027",
+          "reviewedResults": 4,
+          "intent": "COMMERCIAL",
+          "pageQuote": "3〜4人前のおせち「匠」の品目、現行価格と受取日の確認方法、種類を選べない福袋との違いをまとめました。"
+        },
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e"
+      },
+      {
+        "id": "dec08-supported-takumi-with-hanakago",
+        "sourceRef": "/workspace/shared/rakuten-revenue/yearend-dec08-supported-claims.md | /workspace/shared/rakuten-revenue/yearend-dec08-takumi-independent/source-and-method.md | https://item.rakuten.co.jp/2-itamae/sandannp/",
+        "observedAt": "2026-12-08T13:41:36Z",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "evidence",
+        "observation": {
+          "pageQuote": "「匠」は50品目と約3〜4人前という目安を事前に確認できます。福袋は候補の中から1種が届き、品目や正確な分量を指定できません。人数と食べたい品目を決めて選ぶときは、内容固定の品目表を確認してください。",
+          "checkedClaims": 6,
+          "supportedClaims": 6,
+          "supportedClaimIds": [
+            "takumi-spec",
+            "takumi-keep",
+            "takumi-selection",
+            "takumi-checkout",
+            "takumi-hanakago-spec",
+            "takumi-calendar-method"
+          ]
+        },
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e"
+      },
+      {
+        "id": "dec08-takumi-independent-cold-chain-timetable",
+        "sourceRef": "https://skynet-c.jp/smp/item/060.html | https://item.rakuten.co.jp/2-itamae/sandannp/ | /workspace/shared/rakuten-revenue/yearend-candidates-30.csv | /workspace/shared/rakuten-revenue/yearend-dec08-takumi-independent/source-and-method.md",
+        "observedAt": "2026-12-08T13:41:36Z",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "originalAnalysis",
+        "observation": {
+          "pageQuote": "「匠」は受け取れる日が注文画面で選べるか、食べる日が表示の消費期限内か、受取後の冷蔵場所があるかを順に確認します。「花籠」は食べる時刻から販売店指定の解凍時間を引き、その開始時刻までに受け取り、必要な保管場所を確保できるかを確認します。受取日や解凍時間を確認できない商品は、予定に合うと判断しません。",
+          "method": "COMPARATIVE_ANALYSIS",
+          "independentInputs": 2,
+          "reproducible": true
+        },
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e"
+      },
+      {
+        "id": "dec09-takumi-existing-peer-scope",
+        "sourceRef": "Dec 9 JST independent comparison-source-trace.json and independent-editorial-review.md; base 6e181c6db3f8d2bacb3ec605f8a85e718b093100; limited existing peer cohort.",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "scaledContentRisk",
+        "observedAt": "2026-12-09T00:00:00+09:00",
+        "observedAtPrecision": "DATE",
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e",
+        "observation": {
+          "comparedPages": 2,
+          "maxSimilarity": 0.03700277520814061,
+          "doorwayPages": 0,
+          "thinPages": 2
+        }
+      },
+      {
+        "id": "dec09-takumi-instrumented-mobile-lab",
+        "sourceRef": "Instrumented Chromium offline lab, takumi-mobile-lab.json. Timestamp is the capture file write time.",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "appliesTo": "performance",
+        "observedAt": "2026-12-09T12:50:56.293Z",
+        "targetHash": "df6f2441d25ce9fdcfaeb679b534beddd7dfbe753c5eec7adad848f218defc0e",
+        "observation": {
+          "device": "MOBILE",
+          "lcpMs": 604,
+          "inpMs": 64,
+          "cls": 0
+        }
+      }
+    ]
+  }
+}
