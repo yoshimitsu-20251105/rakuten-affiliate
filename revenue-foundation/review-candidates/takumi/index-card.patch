@@ -1,0 +1,14 @@
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -295,9 +295,8 @@
+ </a>
+
+ <a class="card" href="articles/kanidokoro_10000048.html">
+-  <img src="https://thumbnail.image.rakuten.co.jp/@0_mall/kanidokoro/cabinet/060/060_r-26thum_0930_1.jpg?_ex=300x300" alt="【最大10万P当たる!?】【早割実施中!200円引クーポン有】冷蔵 6.5寸三段和風おせち 【50品目・3〜4人前】 京都祇園　料亭「岩元」監修おせち　匠 【送料無料】2027【9/30迄エントリーで】" class="card-img" loading="lazy">
+-  <h2>【最大10万P当たる!?】【早割実施中!200円引クーポン有】冷蔵 6.5寸三段…</h2>
+-  <p class="price">¥14600</p>
++  <h2>2027年 岩元監修おせち「匠」</h2>
++  <p>冷蔵・6.5寸三段重、50品目・約3〜4人前。受取と保存の条件を比較。</p>
+ </a>
+
+ <a class="card" href="articles/bjc-onlinestore_10000020.html">
