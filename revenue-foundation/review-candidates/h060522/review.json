@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "status": "HOLD",
+  "product": {
+    "model": "H060522",
+    "jan": "4951272019497",
+    "pack": 2,
+    "retailer": "ケーズデンキ楽天市場店",
+    "targetUrl": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/guides/dainichi-h060522.html"
+  },
+  "artifacts": {
+    "previewSha256": "e10692f7b854506af051e2639643e86519dc85d88da46552707e33e999c42f52",
+    "releaseCandidateSha256": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86"
+  },
+  "link": {
+    "provenance": "USER_OFFICIAL_AFFILIATE_DASHBOARD",
+    "declaredPcDestination": "https://item.rakuten.co.jp/ksdenki/4951272019497/",
+    "declaredMobileDestination": null,
+    "liveDesktop": "UNKNOWN",
+    "liveMobile": "UNKNOWN"
+  },
+  "sellerLive": {
+    "price": "UNKNOWN",
+    "stock": "UNKNOWN",
+    "shipping": "UNKNOWN"
+  },
+  "quality": {
+    "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+    "score": 65,
+    "threshold": 80,
+    "status": "UNKNOWN",
+    "hardGates": {
+      "affiliateCompliance": "PASS",
+      "fakeExperience": "PASS",
+      "scaledContentRisk": "UNKNOWN",
+      "requiredEvidence": "UNKNOWN"
+    },
+    "dimensions": {
+      "searchIntentFit": {
+        "points": null,
+        "maxPoints": 15,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "originalAnalysis": {
+        "points": 20,
+        "maxPoints": 20,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-season-analysis"
+        ]
+      },
+      "comparisonSpecificity": {
+        "points": 15,
+        "maxPoints": 15,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-comparison"
+        ]
+      },
+      "freshness": {
+        "points": null,
+        "maxPoints": 10,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "evidence": {
+        "points": 10,
+        "maxPoints": 10,
+        "status": "ASSESSED",
+        "evidenceRefs": [
+          "dainichi-on-page-claims"
+        ]
+      },
+      "titleH1Alignment": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "internalLinks": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "mobileUX": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      },
+      "performance": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "ctaFit": {
+        "points": null,
+        "maxPoints": 5,
+        "status": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "affiliateCompliance": {
+        "points": 5,
+        "maxPoints": 5,
+        "status": "ASSESSED",
+        "evidenceRefs": []
+      }
+    },
+    "blockingReasons": [
+      "scaledContentRisk: UNKNOWN",
+      "requiredEvidence: UNKNOWN",
+      "Threshold not established"
+    ],
+    "warnings": [
+      "searchIntentFit: UNKNOWN",
+      "freshness: UNKNOWN",
+      "performance: UNKNOWN",
+      "ctaFit: UNKNOWN"
+    ],
+    "evidence": [
+      {
+        "id": "dainichi-comparison",
+        "appliesTo": "comparisonSpecificity",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://www.dainichi-net.co.jp/uploads/2026img/hd-lx1026_1226.pdf#page=23",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "observation": {
+          "pageQuote": "H060522は交換式の2個入りです。H060520はクエン酸洗浄・水洗いでお手入れする方式で、メーカー指定の使用・手入れ条件では最大5シーズンが目安です。",
+          "comparedProducts": 2,
+          "comparisonCriteria": 2
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      },
+      {
+        "id": "dainichi-on-page-claims",
+        "appliesTo": "evidence",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://item.rakuten.co.jp/dainichi-webshop/10001435/ · https://www.ksdenki.com/item?sku=4951272019497 · https://product.rakuten.co.jp/product/-/71579f628efb5af1f5e503d4a2a28a9e/ · https://www.dainichi-net.co.jp/uploads/2026img/hd-lx1026_1226.pdf#page=23 · https://item.rakuten.co.jp/ebest/4951272019497/",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "observation": {
+          "pageQuote": "ダイニチ純正の気化フィルター2個入りです。品番はH060522、JANは4951272019497です。",
+          "checkedClaims": 6,
+          "supportedClaims": 6
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      },
+      {
+        "id": "dainichi-season-analysis",
+        "appliesTo": "originalAnalysis",
+        "sourceRef": "https://www.dainichi-net.co.jp/products/humidifier/lineup/filter/ · https://item.rakuten.co.jp/ebest/4951272019497/",
+        "observedAt": "2026-12-02T00:00:00+09:00",
+        "evidenceType": "FACT",
+        "isSynthetic": false,
+        "targetHash": "9de4b0f51b62a8fcc6c28038db5a61558c825a7ca169d316869a6db410a95b86",
+        "observation": {
+          "pageQuote": "同じ使用条件で交換目安の約3カ月を2個分使うと、1箱は約6カ月分です。4カ月の加湿期間なら1個の目安を超えるため、2個入りで1箱が目安になります。使用時間や水質で交換時期は変わります。",
+          "method": "COMPARATIVE_ANALYSIS",
+          "independentInputs": 2,
+          "reproducible": true
+        },
+        "sourceObservationDate": "2026-12-02",
+        "timestampPrecision": "DATE_ONLY_CONSERVATIVE_BOUNDARY"
+      }
+    ]
+  },
+  "seo": {
+    "status": "HOLD",
+    "checks": {
+      "scope": true,
+      "indexAllowed": true,
+      "selfCanonical": true,
+      "sitemapUnique": false,
+      "existingPage": false,
+      "inboundLink": false,
+      "internalLinks": true,
+      "sponsoredLinks": true,
+      "adDisclosure": true
+    }
+  },
+  "staticSeoScope": "CURRENT_SOURCE_TREE_PROPOSED_URL",
+  "approvedForPublication": false
+}
