@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "existingPath": "docs/articles/f012301-noboribetsu_10001143.html",
+  "canonical": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/f012301-noboribetsu_10001143.html",
+  "catalogItemCode": "f012301-noboribetsu:10001143",
+  "sourceSnapshot": {
+    "revision": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "repositoryFile": "articles-data.json",
+    "snapshotDateJst": "2026-08-28",
+    "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931204/",
+    "sourceStatus": "HISTORICAL_CATALOG_SNAPSHOT",
+    "existingPageSha256": "4c8df1d01e886f4ef8348b970a269b68ff2dcff4d10d4458963e9a8b86923fb2"
+  },
+  "artifacts": {
+    "previewSha256": "3057477197c429144bbe8bb64c21d48a095a87c87c2ab711b043acb28bb678a9"
+  },
+  "claims": [
+    {
+      "historicalClaim": "爪の600g×3、1kg×3の保存規格",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "冷凍ボイルずわいがに爪600g定期便：600g×3回お届け・冷凍ボイルずわいがに爪1kg定期便：1kg×3回お届け",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931204/"
+    },
+    {
+      "historicalClaim": "折れ・割れがあるとする当時の表示",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "「折れ」、「割れ」がある訳あり冷凍ボイルずわいがにの「爪」",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931204/"
+    },
+    {
+      "historicalClaim": "爪の殻に切れ目の案内",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "殻に切れ目が入っているのでひねると簡単に殻を外す事ができます",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931204/"
+    },
+    {
+      "historicalClaim": "解凍してそのまま食べる当時の説明",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "解凍後そのままお召し上がりください",
+      "sourceRef": "https://item.rakuten.co.jp/f012301-noboribetsu/57931204/"
+    }
+  ],
+  "editorialAnalysis": [
+    {
+      "basis": "1回分の内容量、3回受取の計算",
+      "derivation": "600 × 3 = 1800g、1000 × 3 = 3000g。1000 − 600 = 400g、3000 − 1800 = 1200g。",
+      "limitation": "殻付き表示と可食部の差は未測定。"
+    },
+    {
+      "basis": "3回便の爪と単発規格もある脚を比較",
+      "decision": "受取りを1回にしたいか、爪の部位を指定したいかを先に決める。"
+    }
+  ],
+  "unverified": [
+    "現在選択できる規格",
+    "寄附額または販売価格",
+    "在庫",
+    "送料・追加料金",
+    "発送と到着日",
+    "製品ごとの可食部重量",
+    "販売画面へのライブ到達",
+    "現在の定期便初回月・周期",
+    "注文単位ごとの爪個数",
+    "一部欠けの割合"
+  ],
+  "publicationApproved": false,
+  "note": "保存スナップショットを出典として本文の判断手順を作成。販売元の現在値・比較範囲全体・本番評価は未検証。"
+}

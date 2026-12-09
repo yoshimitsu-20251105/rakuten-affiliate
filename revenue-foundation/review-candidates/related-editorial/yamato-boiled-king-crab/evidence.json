@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_REVIEW",
+  "existingPath": "docs/articles/sfd-ymt_10000345.html",
+  "canonical": "https://yoshimitsu-20251105.github.io/rakuten-affiliate/articles/sfd-ymt_10000345.html",
+  "catalogItemCode": "sfd-ymt:10000345",
+  "sourceSnapshot": {
+    "revision": "6e181c6db3f8d2bacb3ec605f8a85e718b093100",
+    "repositoryFile": "articles-data.json",
+    "snapshotDateJst": "2026-09-30",
+    "sourceRef": "https://item.rakuten.co.jp/sfd-ymt/869808/",
+    "sourceStatus": "HISTORICAL_CATALOG_SNAPSHOT",
+    "existingPageSha256": "76292d1e48680dff6dfdb7c5788fc464e955c62f54d896f1bc3a999c8b0e60a4"
+  },
+  "artifacts": {
+    "previewSha256": "225f6674e8d4bfb863c3d1d35cffc454f8b6cf432337e2d22b4dcf7d740ab8f8"
+  },
+  "claims": [
+    {
+      "historicalClaim": "冷凍ボイルタラバ蟹脚の1kg規格",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "ボイルタラバ蟹脚／1kg",
+      "sourceRef": "https://item.rakuten.co.jp/sfd-ymt/869808/"
+    },
+    {
+      "historicalClaim": "解凍後にNET重量から1割前後減ることがあるという販売時の案内",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "解凍後にNET重量から10％前後目減りすることがあります",
+      "sourceRef": "https://item.rakuten.co.jp/sfd-ymt/869808/"
+    },
+    {
+      "historicalClaim": "当時の説明では脚折れの混在可能性の案内あり",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "脚折れが混じる場合があります",
+      "sourceRef": "https://item.rakuten.co.jp/sfd-ymt/869808/"
+    },
+    {
+      "historicalClaim": "商品は解凍して食べる仕様として案内",
+      "catalogField": "itemCaption",
+      "supportingExcerpt": "解凍してお召し上がりください",
+      "sourceRef": "https://item.rakuten.co.jp/sfd-ymt/869808/"
+    }
+  ],
+  "editorialAnalysis": [
+    {
+      "basis": "条件つき算術例。表示重量1000g、目減りを仮に10パーセントと置く",
+      "derivation": "1000 × (1 − 0.10) = 900g",
+      "limitation": "実測重量、可食部重量、購入量や配送保証ではない。"
+    },
+    {
+      "basis": "同じ単位でも比較時点と部位が異なる",
+      "decision": "解凍前後、殻の扱い、部位・見栄えを分けて比較する。"
+    }
+  ],
+  "unverified": [
+    "現在選択できる規格",
+    "寄附額または販売価格",
+    "在庫",
+    "送料・追加料金",
+    "発送と到着日",
+    "製品ごとの可食部重量",
+    "販売画面へのライブ到達",
+    "各箱の脚本数",
+    "ほぐして得られる身の量",
+    "目減りの実測値"
+  ],
+  "publicationApproved": false,
+  "note": "保存スナップショットを出典として本文の判断手順を作成。販売元の現在値・比較範囲全体・本番評価は未検証。"
+}
